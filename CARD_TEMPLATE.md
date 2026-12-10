@@ -28,7 +28,8 @@ This automatically pre-renders all cards into `index.html`, updates all 10 stati
    - *Sentence 1:* What you actually do and the core highlight.
    - *Sentence 2:* One practical "good to know" note (weather dependency, gear, boardwalk protection, booking lead time).
 6. **Includes / Facilities Box (`included`)** — Uses **`Facilities:`** for free public trails (`costGroup: "Free"`) and **`Includes:`** for guided tours, workshops, and rentals.
-7. **Card Footer** — Standardized `cost` (`Free public access`, `From €45 / person`, `€180 / group`, `Request quote`) + direct external button (`url` + `linkLabel`, opening in a new tab).
+7. **What to Wear Box (`dress`)** — One concise, practical line telling visitors how to dress for Estonian weather and terrain (e.g. waterproof boots, quiet dark layers for bear hides, quick-dry layers for paddling).
+8. **Card Footer** — Standardized `cost` (`Free public access`, `From €45 / person`, `€180 / group`, `Request quote`) + direct external button (`url` + `linkLabel`, opening in a new tab).
 
 ---
 
@@ -51,6 +52,7 @@ This automatically pre-renders all cards into `index.html`, updates all 10 stati
   "level": "Easy–Moderate",
   "meeting": "Lahemaa trailhead or Tallinn pickup",
   "included": "Snowshoes, poles, local guide, hot herbal tea",
+  "dress": "Warm insulated layers, waterproof winter boots, windproof shell, hat & gloves",
   "desc": "Walk across frozen bog pools and track winter wildlife with a local nature guide. Snowshoes and poles are provided; confirm snow conditions 48 hours ahead.",
   "url": "https://example.ee/tour-page/",
   "linkLabel": "Provider details & booking ↗"

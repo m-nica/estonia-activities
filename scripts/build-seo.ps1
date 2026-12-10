@@ -216,6 +216,7 @@ function Render-CardHtml($item, [int]$index) {
   $locHtml = if ($locationText) { "<div class=""card-location"">📍 $(HtmlEsc $locationText)</div>" } else { '' }
   $includesLabel = if ($isFree) { 'Facilities' } else { 'Includes' }
   $incHtml = if ($item.included) { "<div class=""includes-box""><strong>${includesLabel}:</strong> $(HtmlEsc $item.included)</div>" } else { '' }
+  $dressHtml = if ($item.dress) { "<div class=""dress-box""><strong>🧥 What to wear:</strong> $(HtmlEsc $item.dress)</div>" } else { '' }
   $priceDisplay = if ($item.cost) { $item.cost } elseif ($isFree) { 'Free public access' } else { 'Check provider' }
   $priceHtml = "<div class=""price-box""><span class=""price-sub"">Price</span><span class=""price-tag"">$(HtmlEsc $priceDisplay)</span></div>"
   $linkLabel = if ($item.linkLabel) { $item.linkLabel } else { 'Provider details & booking ↗' }
@@ -239,6 +240,7 @@ function Render-CardHtml($item, [int]$index) {
     $specsHtml
     <p class="card-desc">$(HtmlEsc $item.desc)</p>
     $incHtml
+    $dressHtml
     <div class="card-footer">
       $priceHtml
       <a href="$(HtmlEsc $item.url)" target="_blank" rel="noopener noreferrer" class="btn-link">$(HtmlEsc $linkLabel)</a>
@@ -844,6 +846,10 @@ foreach ($g in $guides) {
     .card-desc { font-size: 0.92rem; color: #334155; margin-bottom: 1.1rem; flex-grow: 1; }
     .includes-box {
       font-size: 0.82rem; color: #0b3b2c; background: #f0fdf4; border-left: 3.5px solid #16a34a;
+      padding: 0.55rem 0.75rem; border-radius: 6px; margin-bottom: 0.75rem;
+    }
+    .dress-box {
+      font-size: 0.82rem; color: #5c3d06; background: #fcf8ee; border-left: 3.5px solid var(--accent);
       padding: 0.55rem 0.75rem; border-radius: 6px; margin-bottom: 1.1rem;
     }
     .card-footer {
