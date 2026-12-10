@@ -189,16 +189,35 @@ function Render-CardHtml($item, [int]$index) {
 
   $specsParts = [System.Collections.Generic.List[string]]::new()
   if ($item.duration) {
-    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Duration</span><span class=""spec-val"">$(HtmlEsc $item.duration)</span></div>")
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Duration</span><span class=""spec-val"" title=""$(HtmlEsc $item.duration)"">$(HtmlEsc $item.duration)</span></div>")
+  }
+  if ($item.style) {
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Style</span><span class=""spec-val"" title=""$(HtmlEsc $item.style)"">$(HtmlEsc $item.style)</span></div>")
+  }
+  if ($item.minGroup) {
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Min. Group</span><span class=""spec-val"" title=""$(HtmlEsc $item.minGroup)"">$(HtmlEsc $item.minGroup)</span></div>")
+  }
+  if ($item.languages) {
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Languages</span><span class=""spec-val"" title=""$(HtmlEsc $item.languages)"">$(HtmlEsc $item.languages)</span></div>")
+  }
+  if ($item.level) {
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Level</span><span class=""spec-val"" title=""$(HtmlEsc $item.level)"">$(HtmlEsc $item.level)</span></div>")
   }
   if ($item.meeting) {
-    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Meeting Point</span><span class=""spec-val"" title=""$(HtmlEsc $item.meeting)"">$(HtmlEsc $item.meeting)</span></div>")
+    $specsParts.Add("<div class=""spec-item""><span class=""spec-label"">Meeting / Access</span><span class=""spec-val"" title=""$(HtmlEsc $item.meeting)"">$(HtmlEsc $item.meeting)</span></div>")
   }
   $specsHtml = if ($specsParts.Count -gt 0) { "<div class=""specs-grid"">$($specsParts -join '')</div>" } else { '' }
   $seasonHtml = if ($item.season) { "<span class=""badge badge-season"">🗓️ $(HtmlEsc $item.season)</span>" } else { '' }
-  $locHtml = if ($item.location) { "<div class=""card-location"">📍 $(HtmlEsc $item.location)</div>" } else { '' }
-  $incHtml = if ($item.included) { "<div class=""includes-box""><strong>Includes:</strong> $(HtmlEsc $item.included)</div>" } else { '' }
-  $priceHtml = if ($item.cost) { "<div class=""price-box""><span class=""price-sub"">Price</span><span class=""price-tag"">$(HtmlEsc $item.cost)</span></div>" } else { '' }
+  $locationText = if ($item.location) {
+    if ($item.region -and ($item.location.ToLowerInvariant().IndexOf($item.region.ToLowerInvariant()) -lt 0) -and ($item.region -ne 'Various locations')) {
+      "$($item.location) · $($item.region)"
+    } else { $item.location }
+  } else { $item.region }
+  $locHtml = if ($locationText) { "<div class=""card-location"">📍 $(HtmlEsc $locationText)</div>" } else { '' }
+  $includesLabel = if ($isFree) { 'Facilities' } else { 'Includes' }
+  $incHtml = if ($item.included) { "<div class=""includes-box""><strong>${includesLabel}:</strong> $(HtmlEsc $item.included)</div>" } else { '' }
+  $priceDisplay = if ($item.cost) { $item.cost } elseif ($isFree) { 'Free public access' } else { 'Check provider' }
+  $priceHtml = "<div class=""price-box""><span class=""price-sub"">Price</span><span class=""price-tag"">$(HtmlEsc $priceDisplay)</span></div>"
   $linkLabel = if ($item.linkLabel) { $item.linkLabel } else { 'Provider details & booking ↗' }
 
   return @"
@@ -815,9 +834,9 @@ foreach ($g in $guides) {
     .card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--primary); line-height: 1.25; }
     .card-location { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem; font-weight: 600; }
     .specs-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 0.85rem;
       background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      padding: 0.8rem; margin-bottom: 1rem; font-size: 0.82rem;
+      padding: 0.85rem 0.95rem; margin-bottom: 1rem; font-size: 0.82rem;
     }
     .spec-item { min-width: 0; display: flex; flex-direction: column; }
     .spec-label { font-weight: 700; color: #64748b; font-size: 0.7rem; text-transform: uppercase; }

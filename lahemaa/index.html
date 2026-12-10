@@ -210,9 +210,9 @@
     .card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--primary); line-height: 1.25; }
     .card-location { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem; font-weight: 600; }
     .specs-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 0.85rem;
       background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      padding: 0.8rem; margin-bottom: 1rem; font-size: 0.82rem;
+      padding: 0.85rem 0.95rem; margin-bottom: 1rem; font-size: 0.82rem;
     }
     .spec-item { min-width: 0; display: flex; flex-direction: column; }
     .spec-label { font-weight: 700; color: #64748b; font-size: 0.7rem; text-transform: uppercase; }
@@ -318,11 +318,11 @@
     <div class="badge-bar">
       <span class="badge badge-free">Free / public access</span>
       <span class="badge badge-category">Self-guided nature trail</span>
-      
+      <span class="badge badge-season">🗓️ Year-round</span>
     </div>
     <h3 class="card-title">Viru Bog Nature Trail</h3>
-    <div class="card-location">📍 Lahemaa National Park</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">3.5 km; 5.5 km loop option</span></div></div>
+    <div class="card-location">📍 Lahemaa National Park &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="3.5 km; 5.5 km loop option">3.5 km; 5.5 km loop option</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Self-guided">Self-guided</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Open public access">Open public access</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN / ET trail signs">EN / ET trail signs</span></div></div>
     <p class="card-desc">Follow a marked route through forest and Viru bog to an observation tower and information boards; a 5.5 km loop option is available. Stay on the boardwalk to protect the bog.</p>
     
     <div class="card-footer">
@@ -345,8 +345,8 @@
       <span class="badge badge-season">🗓️ Late January–March (wolf rutting season)</span>
     </div>
     <h3 class="card-title">Snowshoe Tour on Wolf Tracks</h3>
-    <div class="card-location">📍 K&#245;rvemaa &amp; Alutaguse wilderness</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Approx. 4–5 hours (finishes after dark)</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &amp; Alutaguse wilderness &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Approx. 4–5 hours (finishes after dark)">Approx. 4–5 hours (finishes after dark)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private group">Private group</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Trek on snowshoes deep into the wolf pack territories during the peak winter rutting season (hundikuu). Follow fresh paw tracks on the snow and finish after dark for a rare chance to hear the haunting chorus of a howling wild wolf pack.</p>
     <div class="includes-box"><strong>Includes:</strong> Quality snowshoes, headlamps, tracking guide Bert R&#228;hni, folklore &amp; modern science insights, warm hot tea</div>
     <div class="card-footer">
@@ -369,8 +369,8 @@
       
     </div>
     <h3 class="card-title">Night Trip to the Old-Growth Forest</h3>
-    
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1.5 hours</span></div></div>
+    <div class="card-location">📍 Oandu &amp; Sagadi, Lahemaa National Park &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1.5 hours">1.5 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="10–20 people">10–20 people</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="ET, EN, FI">ET, EN, FI</span></div></div>
     <p class="card-desc">An evening or pre-dawn guided outing in Oandu primeval forest or Altja forests, listening for nocturnal activity and looking for wildlife signs. Groups are listed for 10–20 people.</p>
     <div class="includes-box"><strong>Includes:</strong> Guide and gear; transport from Sagadi Manor is not included</div>
     <div class="card-footer">
@@ -393,8 +393,8 @@
       
     </div>
     <h3 class="card-title">Walking Hike</h3>
-    <div class="card-location">📍 Northern K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 2 hours</span></div></div>
+    <div class="card-location">📍 Northern K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 2 hours">Up to 2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided hike in Northern K&#245;rvemaa, offered at a relaxed or more active pace.</p>
     <div class="includes-box"><strong>Includes:</strong> Guided tour</div>
     <div class="card-footer">
@@ -417,10 +417,10 @@
       <span class="badge badge-season">🗓️ Year-round (swimming in summer, bogshoeing in winter)</span>
     </div>
     <h3 class="card-title">Kakerdaja Nature Trail</h3>
-    <div class="card-location">📍 Aegviidu–K&#245;rvemaa Recreation Area (Noku / Kalaj&#228;rve)</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">7 km (2–3 hours)</span></div></div>
+    <div class="card-location">📍 Aegviidu–K&#245;rvemaa Recreation Area (Noku / Kalaj&#228;rve) &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="7 km (2–3 hours)">7 km (2–3 hours)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Self-guided">Self-guided</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Open public access">Open public access</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN / ET trail signs">EN / ET trail signs</span></div></div>
     <p class="card-desc">Classic 7 km loop through the primeval K&#245;rvemaa peatlands. Features 4 km of boardwalk passing deep bog pools and Lake Kakerdi, ancient sacred island Hiiesaar, diverse esker forests around Lake Suur-Kalaj&#228;rv, and equipped RMK campfire sites with firewood.</p>
-    <div class="includes-box"><strong>Includes:</strong> 4 km bog boardwalk across Kakerdi peat lake, 16 educational info stands, Noku &amp; Kalaj&#228;rve campfire sites with fire pits, parking &amp; dry toilets</div>
+    <div class="includes-box"><strong>Facilities:</strong> 4 km bog boardwalk across Kakerdi peat lake, 16 educational info stands, Noku &amp; Kalaj&#228;rve campfire sites with fire pits, parking &amp; dry toilets</div>
     <div class="card-footer">
       <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Free public access</span></div>
       <a href="https://rmk.ee/en/exploring-nature/where-to-go/kakerdaja-nature-trail-7-km/" target="_blank" rel="noopener noreferrer" class="btn-link">Official trail details ↗</a>
@@ -441,8 +441,8 @@
       <span class="badge badge-season">🗓️ Late December–early March</span>
     </div>
     <h3 class="card-title">Golden and White-Tailed Eagle Photography in Winter Comfort Hide</h3>
-    <div class="card-location">📍 Alutaguse (130 km from Tallinn)</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 Day (daylight hours)</span></div></div>
+    <div class="card-location">📍 Alutaguse (130 km from Tallinn) &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 Day (daylight hours)">1 Day (daylight hours)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Up to 8 photographers">Up to 8 photographers</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Specialized heated winter hide in Alutaguse for photographing Golden Eagles, White-tailed Eagles, Ural and Pygmy Owls, Woodpeckers, and visiting carnivores. Accommodates up to 8 photographers comfortably.</p>
     <div class="includes-box"><strong>Includes:</strong> Heated hide, 8 photo openings, warm running water, WC, electric kettle, bunk beds, and 300m walking trail from parking</div>
     <div class="card-footer">
@@ -465,12 +465,12 @@
       <span class="badge badge-season">🗓️ Winter</span>
     </div>
     <h3 class="card-title">Snowshoe Hike in Lahemaa</h3>
-    <div class="card-location">📍 Lahemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">About 2.5 hours</span></div></div>
+    <div class="card-location">📍 Lahemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="About 2.5 hours">About 2.5 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided 2.5-hour snowshoe hike in Lahemaa for groups of up to 10. Request a group offer from the provider.</p>
     <div class="includes-box"><strong>Includes:</strong> Guide; introduction to snowshoeing</div>
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://rmk.ee/en/sagadi-manor/additional-services/nature-tours/" target="_blank" rel="noopener noreferrer" class="btn-link">Official tour details ↗</a>
     </div>
   </div>
@@ -489,8 +489,8 @@
       <span class="badge badge-season">🗓️ Year-round (10% discount Nov 15–Mar 15)</span>
     </div>
     <h3 class="card-title">Lahemaa National Park Nature &amp; Culture Day Tour</h3>
-    <div class="card-location">📍 Viru Bog, K&#228;smu, Altja &amp; Palmse Manor</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">6–8 hours (extended 9h available)</span></div></div>
+    <div class="card-location">📍 Viru Bog, K&#228;smu, Altja &amp; Palmse Manor &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="6–8 hours (extended 9h available)">6–8 hours (extended 9h available)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Solo OK (1+)">Solo OK (1+)</span></div></div>
     <p class="card-desc">Full-day immersive journey connecting wild northern nature and Baltic German history. Explore Viru Bog observation towers, rocky capes at P&#228;rispea and Juminda, Altja fishing village, and grand Palmse/Sagadi estates.</p>
     <div class="includes-box"><strong>Includes:</strong> Comfortable roundtrip transport from Tallinn, personal guide, Viru Bog boardwalks, coastal cliffs &amp; fishing village stops</div>
     <div class="card-footer">
@@ -513,8 +513,8 @@
       
     </div>
     <h3 class="card-title">Sunrise or Sunset Hike</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 2 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 2 hours">Up to 2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided hike timed for sunrise or sunset in K&#245;rvemaa.</p>
     <div class="includes-box"><strong>Includes:</strong> Guided tour; headlamp rental if needed</div>
     <div class="card-footer">
@@ -534,11 +534,11 @@
     <div class="badge-bar">
       <span class="badge badge-free">Free / public access</span>
       <span class="badge badge-category">Self-guided forest trail</span>
-      
+      <span class="badge badge-season">🗓️ Year-round</span>
     </div>
     <h3 class="card-title">Oandu Old-Growth Forest Nature Trail</h3>
-    <div class="card-location">📍 Lahemaa National Park</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">4.7 km</span></div></div>
+    <div class="card-location">📍 Lahemaa National Park &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="4.7 km">4.7 km</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Self-guided">Self-guided</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Open public access">Open public access</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN / ET trail signs">EN / ET trail signs</span></div></div>
     <p class="card-desc">Follow a marked route through old-growth and other forest types, with information boards. RMK recommends visiting the forest exhibition at Oandu Visitor Centre before the walk.</p>
     
     <div class="card-footer">
@@ -561,8 +561,8 @@
       
     </div>
     <h3 class="card-title">Brown Bear Watching</h3>
-    <div class="card-location">📍 Alutaguse</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 day–1 night</span></div></div>
+    <div class="card-location">📍 Alutaguse &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 day–1 night">1 day–1 night</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Bear watching in Alutaguse, with 2027 departures listed. Hide details and conditions may vary; check current information before booking.</p>
     
     <div class="card-footer">
@@ -585,12 +585,12 @@
       
     </div>
     <h3 class="card-title">Guided Nature Exploration in Lahemaa</h3>
-    <div class="card-location">📍 Lahemaa forests</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1.5–2 hours</span></div></div>
+    <div class="card-location">📍 Lahemaa forests &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1.5–2 hours">1.5–2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided forest walk with nature guide Peeter Hussar for groups of 10–20. Finnish and Russian versions are also available; request a group offer.</p>
     
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://rmk.ee/en/sagadi-manor/additional-services/nature-tours/" target="_blank" rel="noopener noreferrer" class="btn-link">Official tour details ↗</a>
     </div>
   </div>
@@ -609,8 +609,8 @@
       
     </div>
     <h3 class="card-title">Electric FATbike Tour</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 3 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 3 hours">Up to 3 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided electric fat-tyre mountain-bike tour in K&#245;rvemaa.</p>
     <div class="includes-box"><strong>Includes:</strong> Bike, helmet and guided tour</div>
     <div class="card-footer">
@@ -633,12 +633,12 @@
       
     </div>
     <h3 class="card-title">Canoe Trip and Bogshoe Hike in Seli Bog</h3>
-    <div class="card-location">📍 J&#228;gala River at Simisalu Bridge and Seli Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">About 4–5 hours; 8 km by canoe and 4 km on foot</span></div></div>
+    <div class="card-location">📍 J&#228;gala River at Simisalu Bridge and Seli Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="About 4–5 hours; 8 km by canoe and 4 km on foot">About 4–5 hours; 8 km by canoe and 4 km on foot</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Paddle about 8 km along the J&#228;gala River, then walk about 4 km in Seli Bog with a guide. The trip is described as requiring no prior canoeing or snowshoe experience.</p>
     <div class="includes-box"><strong>Includes:</strong> Canoe, paddle, life jacket, snowshoes, guide, waterproof bags and lunch</div>
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://360.ee/en/matkad/nature-walk-and-bogshoeing/canoe-trip-along-the-river-to-a-bogshoe-hike-in-the-bog/" target="_blank" rel="noopener noreferrer" class="btn-link">Official tour details ↗</a>
     </div>
   </div>
@@ -657,8 +657,8 @@
       <span class="badge badge-season">🗓️ April–October</span>
     </div>
     <h3 class="card-title">Bearwatching and Photography Comfort Hide</h3>
-    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 Day / 1 Night (overnight)</span></div></div>
+    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 Day / 1 Night (overnight)">1 Day / 1 Night (overnight)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private group">Private group</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Overnight wildlife watching in Alutaguse, Estonia’s prime bear sanctuary. Offers observation windows, private bunk rooms, and electric night illumination.</p>
     <div class="includes-box"><strong>Includes:</strong> Private sleeping room per booking, observation windows with photo sleeves, WC, electricity, hot water</div>
     <div class="card-footer">
@@ -681,8 +681,8 @@
       
     </div>
     <h3 class="card-title">SUP Tour</h3>
-    <div class="card-location">📍 Venej&#228;rv Lake or Soodla River</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">2 hours</span></div></div>
+    <div class="card-location">📍 Venej&#228;rv Lake or Soodla River &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="2 hours">2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided stand-up paddleboard tour, with boards transported to the starting point.</p>
     <div class="includes-box"><strong>Includes:</strong> SUP equipment and guided tour</div>
     <div class="card-footer">
@@ -702,15 +702,15 @@
     <div class="badge-bar">
       <span class="badge badge-paid">Paid</span>
       <span class="badge badge-category">Canoeing &amp; snowshoeing</span>
-      
+      <span class="badge badge-season">🗓️ Winter (Dec–Mar)</span>
     </div>
     <h3 class="card-title">Canoe and Snowshoe Trip in P&#245;hja-K&#245;rvemaa</h3>
-    <div class="card-location">📍 Soodla River and Koitj&#228;rve Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">One day; about 10 km by canoe and 3 km on foot</span></div></div>
+    <div class="card-location">📍 Soodla River and Koitj&#228;rve Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="One day; about 10 km by canoe and 3 km on foot">One day; about 10 km by canoe and 3 km on foot</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Paddle about 10 km on the Soodla River, then snowshoe about 3 km in Koitj&#228;rve Bog. The trip is described as easy, with no prior canoeing or snowshoe experience required.</p>
     <div class="includes-box"><strong>Includes:</strong> Canoe, paddle, life jacket, snowshoes, guide, waterproof bags and picnic lunch</div>
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://360.ee/en/matkad/kayak-tours/combined-canoe-and-snowshoe-trip-in-pohja-korvemaa-nature-reserve/" target="_blank" rel="noopener noreferrer" class="btn-link">Official tour details ↗</a>
     </div>
   </div>
@@ -729,8 +729,8 @@
       <span class="badge badge-season">🗓️ Late December–early March</span>
     </div>
     <h3 class="card-title">Golden Eagle Photography Hide</h3>
-    <div class="card-location">📍 Alutaguse</div>
-    
+    <div class="card-location">📍 Alutaguse &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Photograph golden eagles from a hide in Alutaguse. Late-December 2026 departures are listed; check current availability.</p>
     
     <div class="card-footer">
@@ -753,8 +753,8 @@
       <span class="badge badge-season">🗓️ Spring to early autumn</span>
     </div>
     <h3 class="card-title">Seal &amp; Seabird Watching Boat Safari</h3>
-    <div class="card-location">📍 Kaberneeme harbour, Kolga Bay</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Approx. 4 hours</span></div></div>
+    <div class="card-location">📍 Kaberneeme harbour, Kolga Bay &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Approx. 4 hours">Approx. 4 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div></div>
     <p class="card-desc">Small-group marine safari in Kolga Bay. Observe wild grey seals and coastal seabirds from a specialised observation boat designed for unobtrusive viewing.</p>
     <div class="includes-box"><strong>Includes:</strong> Specialised observation boat with silent electric motor, mirrored windows, marine guide</div>
     <div class="card-footer">
@@ -777,8 +777,8 @@
       <span class="badge badge-season">🗓️ 16 July–31 October 2027 (provider-listed dates)</span>
     </div>
     <h3 class="card-title">Seal Watching Trip to the Malusi Islands</h3>
-    <div class="card-location">📍 Malusi Islands, Kolga Bay</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 3 hours</span></div></div>
+    <div class="card-location">📍 Malusi Islands, Kolga Bay &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 3 hours">Up to 3 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A boat-based seal-watching trip to the Malusi Islands for groups of up to four. Stay aboard to avoid disturbing the seals.</p>
     <div class="includes-box"><strong>Includes:</strong> Boat ride, life jackets, light snacks and drinks</div>
     <div class="card-footer">
@@ -798,11 +798,11 @@
     <div class="badge-bar">
       <span class="badge badge-paid">Paid</span>
       <span class="badge badge-category">Snowshoeing</span>
-      
+      <span class="badge badge-season">🗓️ Winter (Dec–Mar)</span>
     </div>
     <h3 class="card-title">Bog Snowshoe Hike</h3>
-    <div class="card-location">📍 Koitj&#228;rve Bog or K&#245;nnu Suursoo</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 3 hours</span></div></div>
+    <div class="card-location">📍 Koitj&#228;rve Bog or K&#245;nnu Suursoo &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 3 hours">Up to 3 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided snowshoe hike in Koitj&#228;rve bog or K&#245;nnu Suursoo. Participants travel to the starting point by their own transport.</p>
     <div class="includes-box"><strong>Includes:</strong> Snowshoe rental and guided tour</div>
     <div class="card-footer">
@@ -825,8 +825,8 @@
       <span class="badge badge-season">🗓️ May–July (best visibility during white nights)</span>
     </div>
     <h3 class="card-title">Flying Squirrel Tour</h3>
-    <div class="card-location">📍 Western Alutaguse / Northeast Estonia</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 Evening / Day</span></div></div>
+    <div class="card-location">📍 Western Alutaguse / Northeast Estonia &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 Evening / Day">1 Evening / Day</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A specialized twilight expedition to spot the elusive Siberian Flying Squirrel (Pteromys volans) in the ancient aspen forests of Northeast Estonia, one of its few remaining European habitats.</p>
     <div class="includes-box"><strong>Includes:</strong> Expert biologist guide with 30+ years flying squirrel research experience, spotting scopes &amp; localized transport</div>
     <div class="card-footer">
@@ -849,8 +849,8 @@
       
     </div>
     <h3 class="card-title">Bike Tour</h3>
-    <div class="card-location">📍 Northern K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 2 hours</span></div></div>
+    <div class="card-location">📍 Northern K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 2 hours">Up to 2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided tour on a mountain bike or fatbike.</p>
     <div class="includes-box"><strong>Includes:</strong> Bike, helmet and guided tour</div>
     <div class="card-footer">
@@ -873,8 +873,8 @@
       <span class="badge badge-season">🗓️ April–October</span>
     </div>
     <h3 class="card-title">Bearwatching and Photography Premium Hide</h3>
-    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 Day / 1 Night (overnight)</span></div></div>
+    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 Day / 1 Night (overnight)">1 Day / 1 Night (overnight)</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private group">Private group</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Exclusive luxury hide reserved for a single private family or group. Separate observation and living areas allow quiet socialising without disturbing bears.</p>
     <div class="includes-box"><strong>Includes:</strong> Exclusive 25 m&#178; 4-room cabin, kitchen, separate observation room, WC, electricity</div>
     <div class="card-footer">
@@ -897,8 +897,8 @@
       
     </div>
     <h3 class="card-title">Mushroom Foraging Tour</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">About 2–2.5 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="About 2–2.5 hours">About 2–2.5 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided foraging hike with a mushroom expert, including help identifying collected mushrooms.</p>
     
     <div class="card-footer">
@@ -921,8 +921,8 @@
       <span class="badge badge-season">🗓️ Winter</span>
     </div>
     <h3 class="card-title">Off-Road Touring Ski Adventure</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 2 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 2 hours">Up to 2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided touring-ski outing on snow-covered terrain away from prepared trails.</p>
     <div class="includes-box"><strong>Includes:</strong> MADSHUS touring ski set rental and guided tour</div>
     <div class="card-footer">
@@ -945,8 +945,8 @@
       <span class="badge badge-season">🗓️ Winter</span>
     </div>
     <h3 class="card-title">Winter Snowshoe Hike</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 3 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 3 hours">Up to 3 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided winter hike with themes including wildlife, animal tracks and local history.</p>
     <div class="includes-box"><strong>Includes:</strong> Snowshoe rental and guided tour</div>
     <div class="card-footer">
@@ -969,8 +969,8 @@
       
     </div>
     <h3 class="card-title">Bearwatching from the Luxury Hide</h3>
-    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">1 day–1 night</span></div></div>
+    <div class="card-location">📍 Western Alutaguse, near Sirtsi Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="1 day–1 night">1 day–1 night</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Watch for bears from a luxury hide in western Alutaguse, near Sirtsi Bog. The listed rate is €690; check current departures and conditions before booking.</p>
     
     <div class="card-footer">
@@ -993,8 +993,8 @@
       <span class="badge badge-season">🗓️ Winter</span>
     </div>
     <h3 class="card-title">Kick-Sled Tour</h3>
-    <div class="card-location">📍 K&#245;rvemaa</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 2 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 2 hours">Up to 2 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided kick-sled tour on a maintained trail through the winter landscape.</p>
     <div class="includes-box"><strong>Includes:</strong> Kick-sled rental and guided tour</div>
     <div class="card-footer">
@@ -1017,8 +1017,8 @@
       <span class="badge badge-season">🗓️ Winter</span>
     </div>
     <h3 class="card-title">Ice Skating Tour on the Bog Lakes</h3>
-    <div class="card-location">📍 K&#245;rvemaa bog lakes</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">Up to 3 hours</span></div></div>
+    <div class="card-location">📍 K&#245;rvemaa bog lakes &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Up to 3 hours">Up to 3 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">Guided skating tour across frozen bog pools, subject to suitable conditions.</p>
     <div class="includes-box"><strong>Includes:</strong> Ski boots, touring skates, poles and guided tour</div>
     <div class="card-footer">
@@ -1038,11 +1038,11 @@
     <div class="badge-bar">
       <span class="badge badge-paid">Paid</span>
       <span class="badge badge-category">Snowshoeing &amp; SUP</span>
-      
+      <span class="badge badge-season">🗓️ Winter (Dec–Mar)</span>
     </div>
     <h3 class="card-title">Combined Snowshoe and SUP Tour</h3>
-    <div class="card-location">📍 Koitj&#228;rve Bog</div>
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">4 hours</span></div></div>
+    <div class="card-location">📍 Koitj&#228;rve Bog &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="4 hours">4 hours</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="Private (up to 10+)">Private (up to 10+)</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A guided route through Koitj&#228;rve bog using snowshoes to reach the pools, then SUP boards across them.</p>
     <div class="includes-box"><strong>Includes:</strong> Necessary equipment rental and guided tour</div>
     <div class="card-footer">
@@ -1065,12 +1065,12 @@
       
     </div>
     <h3 class="card-title">Steller’s Eider Tour</h3>
-    
-    
+    <div class="card-location">📍 Saaremaa &amp; Western Coast &#183; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A birdwatching tour focused on Steller’s eiders. Check the product page for trip details.</p>
     
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://natourest.ee/trip/stellers-eider-tour-2/" target="_blank" rel="noopener noreferrer" class="btn-link">Provider details &amp; booking ↗</a>
     </div>
   </div>
@@ -1089,12 +1089,12 @@
       
     </div>
     <h3 class="card-title">Estonia Wildlife &amp; Nature Tour</h3>
-    
-    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val">3 days</span></div></div>
+    <div class="card-location">📍 Lahemaa &amp; Northern Estonia</div>
+    <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="3 days">3 days</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN">EN</span></div></div>
     <p class="card-desc">A three-day tour combining bear watching, wildlife viewing, Lahemaa National Park and guided bog walking. No fixed departure is listed.</p>
     
     <div class="card-footer">
-      
+      <div class="price-box"><span class="price-sub">Price</span><span class="price-tag">Check provider</span></div>
       <a href="https://natourest.ee/trip/estonia-wildlife-nature-tour-bears-moose-lahemaa-national-park-bog-walki/" target="_blank" rel="noopener noreferrer" class="btn-link">Provider details &amp; booking ↗</a>
     </div>
   </div>
