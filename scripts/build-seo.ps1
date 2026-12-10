@@ -171,7 +171,7 @@ function Get-PhotoForActivity($item) {
   if ($t.Contains('bird')) { return $activityPhotos.bird }
   if ($t.Contains('husky') -or $t.Contains('dog') -or $t.Contains('sledding') -or $t.Contains("children’s activity")) { return $activityPhotos.husky }
   if ($t.Contains('sup')) { return $activityPhotos.sup }
-  if ($t.Contains('canoe') -or $t.Contains('boat trip')) { return $activityPhotos.canoe }
+  if ($t.Contains('canoe') -or $t.Contains('boat trip') -or $t.Contains('boat tour') -or $t.Contains('barge') -or $t.Contains('raft') -or $t.Contains('kayak') -or $t.Contains('quarry')) { return $activityPhotos.canoe }
   if ($t.Contains('tallinn history')) { return $activityPhotos.tallinn }
   if ($t.Contains('ski') -or $t.Contains('snowshoe') -or $t.Contains('kickspark') -or $t.Contains('kicksled') -or $t.Contains('kick-sled') -or $t.Contains('ice skating')) { return $activityPhotos.snow }
   if ($t.Contains('bike') -or $t.Contains('cycling')) { return $activityPhotos.bike }
@@ -278,7 +278,7 @@ $homeSchema = [ordered]@{
       name = 'Estonia Activities'
       alternateName = 'Estonia Activities Directory'
       url = 'https://estoniaactivities.com/'
-      description = 'Hand-picked directory of 111 outdoor activities, guided tours, bog walks, wildlife hides, smoke saunas, and free RMK trails across Estonia.'
+      description = 'Hand-picked directory of 137 outdoor activities, guided tours, bog walks, wildlife hides, smoke saunas, and free RMK trails across Estonia.'
       inLanguage = 'en'
       potentialAction = [ordered]@{
         '@type' = 'SearchAction'
@@ -546,6 +546,24 @@ $guides = @(
       'In winter, Haanja and Otepää hold snow longer and deeper than almost anywhere else in Estonia.'
     )
     filter = { param($t) $t.region -eq 'Tartu & Southern Estonia' }
+  },
+  @{
+    slug = 'eastern-estonia'
+    shortTitle = 'Lake Peipus & East'
+    emoji = '🧭'
+    title = 'Lake Peipus, Onion Route & Ida-Virumaa Activities in Estonia'
+    description = 'Explore Eastern Estonia: Lake Peipus winter karakatitsa safaris, Aidu Quarry boat tours & 4x4 safaris, and Estonian Mining Museum underground tours.'
+    h1 = 'Lake Peipus, Onion Route & Ida-Virumaa Activities'
+    subtitle = 'Ride homemade karakatitsa ice-vehicles on frozen Lake Peipus, cruise turquoise Aidu Quarry canals, or descend into real underground mines in Kohtla-Nõmme.'
+    heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg/960px-Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg'
+    heroAlt = 'Waterways and outdoor adventures in Eastern Estonia'
+    intro = "Eastern Estonia blends industrial heritage with wild lakeshore culture—from Old Believer villages and samovar tea along Lake Peipus’s Onion Route (Sibulatee) to the turquoise flooded trenches of Aidu Quarry and Kohtla-Nõmme’s underground mining museum."
+    tips = @(
+      'Lake Peipus karakatitsa ice-vehicle safaris depend strictly on safe lake ice (typically January–March)—book flexibly and check conditions.'
+      'Aidu Quarry boat trips and SUP rentals run in the warmer months (May–September), while 4x4 quarry safaris and underground mine tours operate year-round.'
+      'Combine Kohtla-Nõmme Mining Museum and Aidu Quarry in one Ida-Virumaa day trip (they are only ~10 minutes apart by car).'
+    )
+    filter = { param($t) $t.region -eq 'Eastern Estonia' }
   }
 )
 
@@ -896,7 +914,7 @@ foreach ($g in $guides) {
     <div class="nav-container">
       <a href="/" class="logo">🌲 Estonia Activities <span class="logo-badge">Directory</span></a>
       <nav>
-        <a href="/">All 111 Activities</a>
+        <a href="/">All 137 Activities</a>
         <a href="/#activityMapSection">Interactive Map</a>
         <a href="/#faq">FAQ</a>
         <a href="/#submit" class="btn-submit">+ Suggest Tour</a>
@@ -941,7 +959,7 @@ $($cardsSb.ToString())
     <section class="related-section" aria-label="More Estonia activity guides">
       <h2>Explore More Estonia Guides</h2>
       <div class="guides-grid">
-        <a class="guide-chip" href="/">🗺️ All 111 Activities &amp; Map</a>
+        <a class="guide-chip" href="/">🗺️ All 137 Activities &amp; Map</a>
         $relatedHtml
       </div>
     </section>
@@ -949,7 +967,7 @@ $($cardsSb.ToString())
 
   <footer>
     <nav class="footer-guides" aria-label="Activity guides">
-      <a href="/">Home (All 111)</a>
+      <a href="/">Home (All 137)</a>
       $footerGuidesHtml
     </nav>
     <p>&copy; 2026 Estonia Activities Directory · <a href="https://www.facebook.com/61596738897897" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></p>
