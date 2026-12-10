@@ -156,7 +156,7 @@ function Get-PhotoForActivity($item) {
   if ($t.Contains('kuressaare castle')) { return $activityPhotos.kuressaareCastle }
   if ($t.Contains('aavik')) { return $activityPhotos.aavikHouse }
   if ($t.Contains('mihkli')) { return $activityPhotos.mihkliFarm }
-  if ($t.Contains('adventure park')) { return $activityPhotos.adventurePark }
+  if ($t.Contains('adventure park') -or $t.Contains('treetop') -or $t.Contains('zipline') -or $t.Contains('climbing')) { return $activityPhotos.adventurePark }
   if ($t.Contains('rõuge')) { return $activityPhotos.rougeCanyon }
   if ($t.Contains('old-growth') -or $t.Contains('nature exploration')) { return $activityPhotos.oanduForest }
   if ($t.Contains('party in a glamping tent')) { return $activityPhotos.paasikuParty }
@@ -171,7 +171,7 @@ function Get-PhotoForActivity($item) {
   if ($t.Contains('bird')) { return $activityPhotos.bird }
   if ($t.Contains('husky') -or $t.Contains('dog') -or $t.Contains('sledding') -or $t.Contains("children’s activity")) { return $activityPhotos.husky }
   if ($t.Contains('sup')) { return $activityPhotos.sup }
-  if ($t.Contains('canoe') -or $t.Contains('boat trip') -or $t.Contains('boat tour') -or $t.Contains('barge') -or $t.Contains('raft') -or $t.Contains('kayak') -or $t.Contains('quarry')) { return $activityPhotos.canoe }
+  if ($t.Contains('canoe') -or $t.Contains('boat trip') -or $t.Contains('boat tour') -or $t.Contains('boat cruise') -or $t.Contains('river cruise') -or $t.Contains('sail') -or $t.Contains('yacht') -or $t.Contains('surf') -or $t.Contains('barge') -or $t.Contains('raft') -or $t.Contains('kayak') -or $t.Contains('quarry')) { return $activityPhotos.canoe }
   if ($t.Contains('tallinn history')) { return $activityPhotos.tallinn }
   if ($t.Contains('ski') -or $t.Contains('snowshoe') -or $t.Contains('kickspark') -or $t.Contains('kicksled') -or $t.Contains('kick-sled') -or $t.Contains('ice skating')) { return $activityPhotos.snow }
   if ($t.Contains('bike') -or $t.Contains('cycling')) { return $activityPhotos.bike }
@@ -278,7 +278,7 @@ $homeSchema = [ordered]@{
       name = 'Estonia Activities'
       alternateName = 'Estonia Activities Directory'
       url = 'https://estoniaactivities.com/'
-      description = 'Hand-picked directory of 137 outdoor activities, guided tours, bog walks, wildlife hides, smoke saunas, and free RMK trails across Estonia.'
+      description = "Hand-picked directory of $($tours.Count) outdoor activities, guided tours, bog walks, wildlife hides, smoke saunas, and free RMK trails across Estonia."
       inLanguage = 'en'
       potentialAction = [ordered]@{
         '@type' = 'SearchAction'
@@ -914,7 +914,7 @@ foreach ($g in $guides) {
     <div class="nav-container">
       <a href="/" class="logo">🌲 Estonia Activities <span class="logo-badge">Directory</span></a>
       <nav>
-        <a href="/">All 137 Activities</a>
+        <a href="/">All $($tours.Count) Activities</a>
         <a href="/#activityMapSection">Interactive Map</a>
         <a href="/#faq">FAQ</a>
         <a href="/#submit" class="btn-submit">+ Suggest Tour</a>
@@ -959,7 +959,7 @@ $($cardsSb.ToString())
     <section class="related-section" aria-label="More Estonia activity guides">
       <h2>Explore More Estonia Guides</h2>
       <div class="guides-grid">
-        <a class="guide-chip" href="/">🗺️ All 137 Activities &amp; Map</a>
+        <a class="guide-chip" href="/">🗺️ All $($tours.Count) Activities &amp; Map</a>
         $relatedHtml
       </div>
     </section>
@@ -967,7 +967,7 @@ $($cardsSb.ToString())
 
   <footer>
     <nav class="footer-guides" aria-label="Activity guides">
-      <a href="/">Home (All 137)</a>
+      <a href="/">Home (All $($tours.Count))</a>
       $footerGuidesHtml
     </nav>
     <p>&copy; 2026 Estonia Activities Directory · <a href="https://www.facebook.com/61596738897897" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></p>
