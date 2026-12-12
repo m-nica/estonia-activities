@@ -3,20 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Things to Do in Estonia: 157 Outdoor Tours &amp; Trails</title>
-  <meta name="description" content="Discover 157 hand-picked outdoor activities in Estonia: bog walks, winter snowshoeing, Soomaa canoeing, wildlife hides, smoke saunas &amp; free RMK trails." />
+  <title>Estonia Adventure Tours &amp; Active Holidays: 157 Outdoor Activities</title>
+  <meta name="description" content="Plan Estonia activity holidays &amp; adventure tours: 157 bog walks, winter snowshoeing, Soomaa canoeing, wildlife hides, smoke saunas &amp; free RMK trails." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b3b2c" />
   <link rel="canonical" href="https://estoniaactivities.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3R0EXVBQL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J3R0EXVBQL');
+  </script>
 
   <!-- Open Graph / Facebook / Messaging -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Estonia Activities" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://estoniaactivities.com/" />
-  <meta property="og:title" content="Things to Do in Estonia: 157 Outdoor Tours &amp; Trails" />
-  <meta property="og:description" content="Explore 157 hand-picked bog walks, winter snowshoe hikes, Soomaa canoe trips, wildlife hides, smoke saunas, and free RMK trails across Estonia with prices and an interactive map." />
+  <meta property="og:title" content="Estonia Adventure Tours &amp; Active Holidays: 157 Outdoor Activities" />
+  <meta property="og:description" content="Explore 157 hand-picked Estonia adventure tours, active holiday ideas, bog walks, winter snowshoeing, wildlife hides, smoke saunas &amp; free RMK trails with map and prices." />
   <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG/1280px-Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="853" />
@@ -24,7 +33,7 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Things to Do in Estonia: 157 Outdoor Tours &amp; Trails" />
+  <meta name="twitter:title" content="Estonia Adventure Tours &amp; Active Holidays: 157 Outdoor Activities" />
   <meta name="twitter:description" content="Explore 157 hand-picked outdoor tours, bog hikes, winter adventures, wildlife hides, and free RMK trails across Estonia." />
   <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG/1280px-Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG" />
 
@@ -731,8 +740,8 @@
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-tagline">🌿 Step Into Wild Estonia • 157 Hand-Picked Experiences</div>
-      <h1>Outdoor Activities &amp; Guided Tours in Estonia</h1>
-      <p>From misty dawn bogshoeing and Fifth-Season canoe floods to UNESCO smoke saunas and heritage craft workshops—discover 157 handpicked participatory adventures with verified prices and direct local guide links.</p>
+      <h1>Estonia Adventure Tours &amp; Outdoor Activities</h1>
+      <p>Plan active holidays and day adventures across Estonia—from misty dawn bogshoeing and Fifth-Season canoe floods to UNESCO smoke saunas, wildlife hides, and 157 hand-picked tours with prices and direct local guide links.</p>
       <div class="hero-quick-filters">
         <a href="/bog-hikes/" class="quick-pill" onclick="event.preventDefault(); applyQuickFilter({ category: 'hiking' });">🥾 Bog &amp; Forest Hikes</a>
         <a href="/paddling/" class="quick-pill" onclick="event.preventDefault(); applyQuickFilter({ category: 'canoeing' });">🛶 Canoeing &amp; High Waters</a>
@@ -9211,6 +9220,17 @@
         renderCards(activeTours);
       }
     }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a.btn-link');
+      if (!link || typeof gtag !== 'function') return;
+      const card = link.closest('.card');
+      gtag('event', 'provider_click', {
+        activity_title: card ? (card.getAttribute('data-title') || '') : '',
+        region: card ? (card.getAttribute('data-region') || '') : '',
+        outbound_url: link.href
+      });
+    });
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initDirectory);
