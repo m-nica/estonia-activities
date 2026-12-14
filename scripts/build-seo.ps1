@@ -149,10 +149,54 @@ $activityPhotos = @{
     credit = 'Hinni Canyon · Vaido Otsar · CC BY 3.0'
     alt = 'Hinni Canyon on the Rõuge Primeval Valley Hiking Trail'
   }
+  estfishRental = @{
+    img = 'https://www.estfish.ee/photos/Varustus%20-%20Kalast%20kahe%20tipuga%20-%202020%20-%20foto%20Robert%20Lang-0713_large.jpg'
+    page = 'https://www.estfish.ee/en/e-shop/products/fishing-equipment-rental'
+    credit = 'Photo from EstFish (Robert Lang)'
+    alt = 'Spinning rod and reel fishing equipment by EstFish on the Estonian coast'
+  }
+  estfishIce = @{
+    img = 'https://www.estfish.ee/photos/IMG_5497.jpg'
+    page = 'https://www.estfish.ee/en/e-shop/products/jaapuuk'
+    credit = 'Photo from EstFish'
+    alt = 'Winter perch catch and ice fishing gear on an EstFish ice fishing trip'
+  }
+  estfishSeaTrout = @{
+    img = 'https://www.estfish.ee/photos/73E82A3C-64EE-443D-ABDB-3F328F65F0F6_large.JPEG'
+    page = 'https://www.estfish.ee/en/e-shop/products/sea-trout-fishing-with-fish'
+    credit = 'Photo from EstFish'
+    alt = 'Sea trout caught on the rocky Estonian coast with EstFish'
+  }
+  estfishSeaTroutTwo = @{
+    img = 'https://www.estfish.ee/photos/p%C3%BC%C3%BCgipildid%20-%20p%C3%A4rispea%20-%20kalast%20kahe%20tipuga%20-%202020%20-%20foto%20robert%20lang-1183_huge.JPG'
+    page = 'https://www.estfish.ee/en/e-shop/products/guided-sea-trout-sishing-trip-for-two-puuk-kahele-koos-kalastusgiidiga'
+    credit = 'Photo from EstFish (Robert Lang)'
+    alt = "Two anglers wading and casting for sea trout on Estonia's northern coast with EstFish"
+  }
+  estfishSeal = @{
+    img = 'https://www.estfish.ee/photos/IMG_4742.JPG'
+    page = 'https://www.estfish.ee/en/e-shop/products/hulgevaatlusretk'
+    credit = 'Photo from EstFish'
+    alt = 'Baltic grey seal resting on a coastal rock near the Malusi Islands on an EstFish trip'
+  }
+  estfishBoat = @{
+    img = 'https://www.estfish.ee/photos/3941b7fd-bf8d-494d-9af0-c171d01f8856-1_large.webp'
+    page = 'https://www.estfish.ee/en/e-shop/products/boat-fishing-trips-sea-trout-pike-ja-garfish'
+    credit = 'Photo from EstFish'
+    alt = 'EstFish motorboat fishing trip in clear Estonian coastal waters'
+  }
 }
 
 function Get-PhotoForActivity($item) {
   $t = $item.title.ToLowerInvariant()
+  if ($item.provider -eq 'EstFish') {
+    if ($t.Contains('equipment rental')) { return $activityPhotos.estfishRental }
+    if ($t.Contains('ice fishing')) { return $activityPhotos.estfishIce }
+    if ($t.Contains('sea trout') -and $t.Contains('for two')) { return $activityPhotos.estfishSeaTroutTwo }
+    if ($t.Contains('sea trout')) { return $activityPhotos.estfishSeaTrout }
+    if ($t.Contains('seal watching')) { return $activityPhotos.estfishSeal }
+    if ($t.Contains('boat fishing')) { return $activityPhotos.estfishBoat }
+  }
   if ($t.Contains('kuressaare castle')) { return $activityPhotos.kuressaareCastle }
   if ($t.Contains('aavik')) { return $activityPhotos.aavikHouse }
   if ($t.Contains('mihkli')) { return $activityPhotos.mihkliFarm }
