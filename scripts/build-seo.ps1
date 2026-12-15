@@ -185,10 +185,47 @@ $activityPhotos = @{
     credit = 'Photo from EstFish'
     alt = 'EstFish motorboat fishing trip in clear Estonian coastal waters'
   }
+  kraadiKeilaCanoe = @{
+    img = '/images/360kraadi/keila-canoe.jpg'
+    page = 'https://360.ee/en/matkad/kayak-tours/canoeing-on-the-keila-river/'
+    credit = 'Photo from 360 KRAADI'
+    alt = 'Group paddling green 360 KRAADI canoes down a sunlit Estonian river'
+  }
+  kraadiSeaKayak = @{
+    img = '/images/360kraadi/sea-kayak.jpg'
+    page = 'https://360.ee/en/matkad/kayak-tours/'
+    credit = 'Photo from 360 KRAADI'
+    alt = 'Paddler in a red 360 KRAADI sea kayak with spray skirt on coastal waters'
+  }
+  kraadiSoomaaCanoe = @{
+    img = '/images/360kraadi/soomaa-canoe.jpg'
+    page = 'https://360.ee/en/matkad/kayak-tours/fifth-season-in-soomaa/'
+    credit = 'Photo from 360 KRAADI'
+    alt = 'Canoeing in a 360 KRAADI canoe during high spring water'
+  }
+  kraadiSeliBogshoe = @{
+    img = '/images/360kraadi/seli-bogshoe.jpg'
+    page = 'https://360.ee/en/matkad/nature-walk-and-bogshoeing/canoe-trip-along-the-river-to-a-bogshoe-hike-in-the-bog/'
+    credit = 'Photo from 360 KRAADI'
+    alt = 'Group wearing bogshoes on a guided 360 KRAADI bog hike'
+  }
+  kraadiKorvemaaSnowshoe = @{
+    img = '/images/360kraadi/korvemaa-snowshoe.webp'
+    page = 'https://360.ee/en/matkad/kayak-tours/combined-canoe-and-snowshoe-trip-in-pohja-korvemaa-nature-reserve/'
+    credit = 'Photo from 360 KRAADI'
+    alt = 'Cold-season bogshoe and snowshoe hikers traversing a bog with 360 KRAADI'
+  }
 }
 
 function Get-PhotoForActivity($item) {
   $t = $item.title.ToLowerInvariant()
+  if ($item.provider -eq '360 KRAADI') {
+    if ($t.Contains('keila')) { return $activityPhotos.kraadiKeilaCanoe }
+    if ($t.Contains('sea kayak')) { return $activityPhotos.kraadiSeaKayak }
+    if ($t.Contains('fifth-season') -or $t.Contains('soomaa')) { return $activityPhotos.kraadiSoomaaCanoe }
+    if ($t.Contains('seli bog')) { return $activityPhotos.kraadiSeliBogshoe }
+    if ($t.Contains('kõrvemaa')) { return $activityPhotos.kraadiKorvemaaSnowshoe }
+  }
   if ($item.provider -eq 'EstFish') {
     if ($t.Contains('equipment rental')) { return $activityPhotos.estfishRental }
     if ($t.Contains('ice fishing')) { return $activityPhotos.estfishIce }
