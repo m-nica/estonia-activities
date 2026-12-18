@@ -540,7 +540,7 @@
     }
     .spec-item { min-width: 0; display: flex; flex-direction: column; }
     .spec-label { font-weight: 700; color: #64748b; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.35px; }
-    .spec-val { color: #0f172a; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; }
+    .spec-val { color: #0f172a; font-weight: 600; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; margin-top: 0.15rem; }
 
     .card-desc { font-size: 0.92rem; color: #334155; margin-bottom: 1.2rem; flex-grow: 1; line-height: 1.55; }
     
@@ -684,27 +684,85 @@
       font-weight: 600;
     }
 
+    .nav-toggle {
+      display: none;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .directory-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--free-bg);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      border: 1px solid rgba(11, 59, 44, 0.18);
+      transition: background 0.2s ease;
+    }
+    .jump-chip:hover { background: #d5ece2; }
+
     @media (max-width: 840px) {
-      .nav-container { flex-direction: column; gap: 1rem; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+      .nav-container {
+        padding: 0.7rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .logo { font-size: 1.15rem; }
+      .nav-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--border-light);
+      }
+      nav.is-open { display: flex; }
+      nav a { padding: 0.45rem 0.25rem; text-align: left; }
+      nav .btn-submit { text-align: center; margin-top: 0.25rem; }
       .directory-grid { grid-template-columns: 1fr; }
       .search-input, .filter-select { min-width: 0; flex-basis: 100%; }
-      .facts-container { grid-template-columns: 1fr 1fr; }
-      .fact-item:nth-child(2) { border-right: none; }
+      .facts-strip { padding: 0.85rem 0.75rem; margin-bottom: 1.25rem; }
+      .facts-container { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .fact-item { padding: 0.35rem 0.5rem; border-right: none; }
+      .fact-number { font-size: 1.15rem; }
+      .fact-label { font-size: 0.76rem; }
+      .search-panel { margin: 0 auto 1.5rem; padding: 0 1rem; }
+      .search-card { padding: 0.9rem; gap: 0.6rem; }
+      .search-input, .filter-select { padding: 0.68rem 0.9rem; font-size: 0.9rem; }
     }
-    @media (max-width: 480px) {
-      .hero { padding: 4rem 1.25rem 5rem; }
-      .hero h1 { font-size: 2.2rem; }
-      .search-panel { padding: 0 1rem; margin-top: -3rem; }
-      .search-card { padding: 1.1rem; }
+    @media (max-width: 540px) {
+      .top-announcement { display: none; }
+      .logo-badge { display: none; }
+      .hero { padding: 2rem 1rem 2.25rem; }
+      .hero-tagline { font-size: 0.72rem; padding: 0.25rem 0.75rem; margin-bottom: 0.75rem; }
+      .hero h1 { font-size: 1.75rem; margin-bottom: 0.65rem; }
+      .hero p { font-size: 0.92rem; line-height: 1.45; margin-bottom: 1.15rem; }
+      .hero-quick-filters { gap: 0.45rem; }
+      .quick-pill { font-size: 0.78rem; padding: 0.32rem 0.75rem; }
       .main-container { padding: 0 1rem 3.5rem; }
       .info-section { padding: 1.5rem; }
-      .directory-header { flex-direction: column; align-items: flex-start; }
-      .section-title { font-size: 1.6rem; }
+      .directory-header { flex-direction: column; align-items: flex-start; margin-bottom: 1.25rem; }
+      .section-title { font-size: 1.45rem; }
       .card-footer { flex-wrap: wrap; gap: 0.8rem; }
-      .facts-container { grid-template-columns: 1fr; }
-      .fact-item { border-right: none; border-bottom: 1px solid var(--border-light); }
-      .fact-item:last-child { border-bottom: none; }
     }
 </style>
 </head>
@@ -720,9 +778,11 @@
         🌲 Estonia Activities
         <span class="logo-badge">Directory</span>
       </a>
-      <nav>
-        <a href="#directory">Tours & Trails</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" onclick="const n=document.getElementById('primaryNav');const o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o);">☰ Menu</button>
+      <nav id="primaryNav" onclick="if(event.target.closest('a')){this.classList.remove('is-open');const b=document.getElementById('navToggle');if(b)b.setAttribute('aria-expanded','false');}">
+        <a href="#directory">Tours &amp; Trails</a>
         <a href="#activityMapSection">Interactive Map</a>
+        <a href="#curatedGuides">Curated Guides</a>
         <a href="#guidelines">Travel Guidelines</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
@@ -848,42 +908,16 @@
   </section>
 
   <main class="main-container" id="directory">
-    <section class="guides-hub" aria-label="Curated Estonia activity guides">
-      <div class="guides-hub-header">
-        <h2>Explore Curated Estonia Guides</h2>
-        <span class="guides-hub-sub">Dedicated seasonal, thematic &amp; regional pages</span>
-      </div>
-      <div class="guides-grid">
-        <a class="guide-chip" href="/winter/">❄️ Winter Activities <span>41</span></a>
-        <a class="guide-chip" href="/bog-hikes/">🥾 Bog Walks &amp; Bogshoeing <span>30</span></a>
-        <a class="guide-chip" href="/wildlife/">🐻 Wildlife &amp; Bear Hides <span>33</span></a>
-        <a class="guide-chip" href="/paddling/">🛶 Canoeing, Kayaking &amp; SUP <span>37</span></a>
-        <a class="guide-chip" href="/free-trails/">🌲 Free RMK Trails <span>13</span></a>
-        <a class="guide-chip" href="/tallinn/">🏙️ Tallinn &amp; Harju <span>23</span></a>
-        <a class="guide-chip" href="/lahemaa/">🌲 Lahemaa &amp; North <span>35</span></a>
-        <a class="guide-chip" href="/soomaa/">🌊 Soomaa National Park <span>16</span></a>
-        <a class="guide-chip" href="/saaremaa/">🏝️ Saaremaa &amp; Islands <span>20</span></a>
-        <a class="guide-chip" href="/southern-estonia/">🔥 Tartu &amp; South Estonia <span>20</span></a>
-        <a class="guide-chip" href="/eastern-estonia/">🧭 Lake Peipus &amp; East <span>9</span></a>
-      </div>
-    </section>
-
     <div class="directory-header">
       <h2 class="section-title">Tours &amp; Field Excursions</h2>
-      <span class="results-count" id="resultsCount">Showing 157 activities</span>
+      <div class="directory-actions">
+        <span class="results-count" id="resultsCount">Showing 157 activities</span>
+        <a class="jump-chip" href="#activityMapSection">🗺️ Map</a>
+        <a class="jump-chip" href="#curatedGuides">🧭 Guides</a>
+      </div>
     </div>
 
-    <section class="map-section" id="activityMapSection" aria-labelledby="mapHeading">
-      <h3 id="mapHeading">Activities Map</h3>
-      <p class="map-note">Pins show only locations matched to named places or addresses. Park and city pins are approximate area markers; some tours move between locations or don’t publish a precise meeting point. Select a pin to find the listed activities.</p>
-      <div id="activityMap" role="application" aria-label="Map of selected activity locations in Estonia"></div>
-      <div id="mapFallback" class="map-fallback" hidden>
-        <strong>Map view is unavailable. Browse the mapped locations:</strong>
-        <ul id="mapFallbackList"></ul>
-      </div>
-    </section>
-
-        <noscript>
+    <noscript>
       <div style="background:#fff;padding:1.5rem;border-radius:8px;margin-bottom:2rem;border:1px solid #e2e8f0;">
         <h3 style="color:#1b4332;margin-bottom:0.5rem;">Estonia Activities & Outdoor Directory</h3>
         <p>This directory indexes guided outdoor tours, bogshoeing hikes, canoeing, kayaking, wildlife observation (bear, lynx, and birdwatching), and nature trails across Tallinn & Harju, Northern Estonia, Western Coast & Islands, Tartu & Southern Estonia, and Lake Peipus. Enable JavaScript to use interactive search filters and map navigation.</p>
@@ -4816,6 +4850,36 @@
   </div>
 </article>
 <!-- PRERENDER_CARDS_END --></div>
+
+    <section class="map-section" id="activityMapSection" aria-labelledby="mapHeading" style="margin-top: 3rem;">
+      <h3 id="mapHeading">Activities Map</h3>
+      <p class="map-note">Pins show only locations matched to named places or addresses. Park and city pins are approximate area markers; some tours move between locations or don’t publish a precise meeting point. Select a pin to find the listed activities.</p>
+      <div id="activityMap" role="application" aria-label="Map of selected activity locations in Estonia"></div>
+      <div id="mapFallback" class="map-fallback" hidden>
+        <strong>Map view is unavailable. Browse the mapped locations:</strong>
+        <ul id="mapFallbackList"></ul>
+      </div>
+    </section>
+
+    <section class="guides-hub" id="curatedGuides" aria-label="Curated Estonia activity guides">
+      <div class="guides-hub-header">
+        <h2>Explore Curated Estonia Guides</h2>
+        <span class="guides-hub-sub">Dedicated seasonal, thematic &amp; regional pages</span>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-chip" href="/winter/">❄️ Winter Activities <span>39</span></a>
+        <a class="guide-chip" href="/bog-hikes/">🥾 Bog Walks &amp; Bogshoeing <span>30</span></a>
+        <a class="guide-chip" href="/wildlife/">🐻 Wildlife &amp; Bear Hides <span>33</span></a>
+        <a class="guide-chip" href="/paddling/">🛶 Canoeing, Kayaking &amp; SUP <span>37</span></a>
+        <a class="guide-chip" href="/free-trails/">🌲 Free RMK Trails <span>13</span></a>
+        <a class="guide-chip" href="/tallinn/">🏙️ Tallinn &amp; Harju <span>23</span></a>
+        <a class="guide-chip" href="/lahemaa/">🌲 Lahemaa &amp; North <span>35</span></a>
+        <a class="guide-chip" href="/soomaa/">🌊 Soomaa National Park <span>16</span></a>
+        <a class="guide-chip" href="/saaremaa/">🏝️ Saaremaa &amp; Islands <span>20</span></a>
+        <a class="guide-chip" href="/southern-estonia/">🔥 Tartu &amp; South Estonia <span>20</span></a>
+        <a class="guide-chip" href="/eastern-estonia/">🧭 Lake Peipus &amp; East <span>9</span></a>
+      </div>
+    </section>
 
     <section class="info-section" id="guidelines">
       <h2>Field & Expedition Guidelines</h2>

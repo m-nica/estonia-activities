@@ -464,7 +464,7 @@ $guides = @(
       'Always confirm ice and snow depth with your local guide a few days ahead—coastal areas thaw faster than Kõrvemaa, Alutaguse, and Southern Estonia.'
       'Wear waterproof boots and warm layered socks; most guided snowshoe, ski, and kicksled tours provide technical gear.'
     )
-    filter = { param($t) ($t.season -match 'winter|december|january|february|snow|ice') -or ($t.category -match 'snow|ski|winter|ice|husky') -or ($t.title -match 'winter|snow|ice|kick|sled|husky|ski') }
+    filter = { param($t) (($t.season -match 'winter|december|january|february|snow|ice') -or ($t.category -match 'snow|ski|winter|ice|husky') -or ($t.title -match 'winter|snow|ice|kicksled|kick-sled|kickspark|sled|husky|ski')) -and (-not ($t.season -match 'april–october|may–september|may–october|june–august|summer only')) }
   },
   @{
     slug = 'bog-hikes'
@@ -671,7 +671,7 @@ foreach ($g in $guides) {
   }
 
   $freeCount = ($matched | Where-Object { $_.Tour.costGroup -eq 'Free' }).Count
-  $paidCount = ($matched | Where-Object { $_.Tour.costGroup -eq 'Paid' }).Count
+  $paidCount = $matched.Count - $freeCount
 
   $cardsSb = [System.Text.StringBuilder]::new()
   foreach ($m in $matched) {
@@ -950,7 +950,7 @@ foreach ($g in $guides) {
     }
     .spec-item { min-width: 0; display: flex; flex-direction: column; }
     .spec-label { font-weight: 700; color: #64748b; font-size: 0.7rem; text-transform: uppercase; }
-    .spec-val { color: #0f172a; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; }
+    .spec-val { color: #0f172a; font-weight: 600; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; margin-top: 0.15rem; }
     .card-desc { font-size: 0.92rem; color: #334155; margin-bottom: 1.1rem; flex-grow: 1; }
     .includes-box {
       font-size: 0.82rem; color: #0b3b2c; background: #f0fdf4; border-left: 3.5px solid #16a34a;
@@ -993,8 +993,13 @@ foreach ($g in $guides) {
     footer a:hover { text-decoration: underline; }
     .footer-guides { max-width: 1000px; margin: 0 auto 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.1rem; font-size: 0.85rem; }
     @media (max-width: 720px) {
-      .nav-container { flex-direction: column; }
-      .main-container { padding: 1.5rem 1rem 3.5rem; }
+      header { position: static; }
+      .nav-container { flex-direction: column; padding: 0.75rem 1rem; gap: 0.5rem; }
+      nav { justify-content: center; gap: 0.65rem 1rem; }
+      .hero { padding: 2.25rem 1rem 2.5rem; }
+      .hero p { font-size: 0.96rem; margin-bottom: 1rem; }
+      .intro-card { padding: 1.15rem 1.2rem; margin-bottom: 1.25rem; }
+      .main-container { padding: 1.25rem 1rem 3.5rem; }
       .directory-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -1077,7 +1082,7 @@ $($cardsSb.ToString())
           card.style.display = ok ? '' : 'none';
           if (ok) shown++;
         });
-        heading.textContent = `${shown} ${baseTitle} in Estonia`;
+        heading.textContent = shown + ' ' + baseTitle + ' in Estonia';
       });
     }
     document.addEventListener('click', (e) => {
