@@ -645,6 +645,42 @@ $guides = @(
       'Combine Kohtla-Nõmme Mining Museum and Aidu Quarry in one Ida-Virumaa day trip (they are only ~10 minutes apart by car).'
     )
     filter = { param($t) $t.region -eq 'Eastern Estonia' }
+  },
+  @{
+    slug = 'haapsalu'
+    shortTitle = 'Haapsalu & Matsalu'
+    emoji = '🌊'
+    title = '12 Things to Do in Haapsalu & Matsalu National Park, Estonia'
+    description = 'Explore 12 Haapsalu, Läänemaa & Matsalu National Park activities: Haapsalu Episcopal Castle, Railway Museum, Matsalu birdwatching boat tours & local wildlife.'
+    h1 = 'Things to Do in Haapsalu & Matsalu National Park'
+    subtitle = "Combine Haapsalu’s medieval Episcopal Castle, wooden seaside promenade, and Railway Museum with world-class birdwatching and boat trips in Matsalu National Park."
+    heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Haapsalu_promenaad.jpg/1280px-Haapsalu_promenaad.jpg'
+    heroAlt = 'Seaside wooden promenade and bay view in Haapsalu, Western Estonia'
+    intro = "Haapsalu—Estonia’s charming wooden seaside resort town—is just 1.5 hours from Tallinn and sits right beside Matsalu National Park, one of Northern Europe’s premier wetland reserves for migratory birds."
+    tips = @(
+      'Spring (April–May) and autumn (September–October) bring hundreds of thousands of migratory birds to Matsalu Bay and Silma Nature Reserve.'
+      "Haapsalu Episcopal Castle’s courtyard is free to stroll daily (07:00–22:00), while the castle museum, Railway Museum, and Old Town cafes make an easy weekend base."
+      'Driving from Tallinn takes ~1h 30m (stop by Rummu Submerged Quarry along the way), or take a direct regional bus from Tallinn Coach Station.'
+    )
+    filter = { param($t) ($t.location + ' ' + $t.title + ' ' + $t.desc + ' ' + $t.meeting) -match 'haapsalu|läänemaa|matsalu|saastna|silma' }
+  },
+  @{
+    slug = 'fishing'
+    shortTitle = 'Fishing & Ice Fishing'
+    emoji = '🎣'
+    title = '12 Guided Fishing & Ice Fishing Trips in Estonia (Prices)'
+    description = 'Compare 12 verified fishing trips in Estonia: coastal sea trout wading, salmon & fly fishing, motorboat charters, winter ice fishing & crayfishing guides.'
+    h1 = 'Guided Fishing & Ice Fishing Trips in Estonia'
+    subtitle = "Cast for wild Baltic sea trout along Estonia’s rocky northern coast, boat-fish Lake Peipus and Võrtsjärv, or drill into winter ice for perch with local guides."
+    heroImg = 'https://www.estfish.ee/photos/Varustus%20-%20Kalast%20kahe%20tipuga%20-%202020%20-%20foto%20Robert%20Lang-0713_large.jpg'
+    heroAlt = 'Spinning rod and reel on the Estonian Baltic coast (EstFish)'
+    intro = "Estonia’s 3,800 km coastline, clear coastal rivers, and vast inland lakes (Lake Peipus and Võrtsjärv) offer year-round sport fishing—from spring and autumn sea trout wading to summer pike/zander boat charters and winter perch ice fishing."
+    tips = @(
+      'Coastal sea trout season peaks in spring (April–May) and autumn (October–December); winter ice fishing on Pärnu Bay, Lake Peipus, and Vooremaa runs January–March when ice is safe.'
+      'Most guided EstFish and Fishing Trips Estonia packages include your day fishing licence, guide or boat, and lunch—confirm whether wading gear is included or rented separately.'
+      "Check Estonia’s official recreational fishing rights (kalaluba.ee) if planning any self-guided angling outside a guided tour."
+    )
+    filter = { param($t) ($t.category -match 'fish|crayfish') -or (($t.provider -match 'EstFish|Fishing Trips Estonia') -and ($t.title -notmatch 'Seal|Wild Catering')) }
   }
 )
 
