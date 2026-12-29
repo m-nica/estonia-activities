@@ -4088,7 +4088,7 @@
       <span class="badge badge-season">🗓️ Spring–Autumn</span>
     </div>
     <h3 class="card-title">Emaj&#245;e-Suursoo Wilderness Canoe Tour</h3>
-    <div class="card-location">📍 Emaj&#245;e-Suursoo &amp; J&#228;rvselja &#183; Tartu &amp; Southern Estonia</div>
+    <div class="card-location">📍 Emaj&#245;e-Suursoo &#183; Tartu County &amp; Southern Estonia</div>
     <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Half-day / 2 days">Half-day / 2 days</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="1 person">1 person</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN, ET">EN, ET</span></div><div class="spec-item"><span class="spec-label">Level</span><span class="spec-val" title="Easy">Easy</span></div><div class="spec-item"><span class="spec-label">Meeting / Access</span><span class="spec-val" title="Nature Tours Estonia (Emaj&#245;e-Suursoo)">Nature Tours Estonia (Emaj&#245;e-Suursoo)</span></div></div>
     <p class="card-desc">Paddle quiet delta channels, oxbow lakes, and remote peatlands in Emaj&#245;e-Suursoo—Estonia’s largest river delta wetland—with local resident guides.</p>
     <div class="includes-box"><strong>Includes:</strong> Canoe, lifejacket, paddle, canoeing instruction, tour guide service &amp; light meal</div>
@@ -4113,7 +4113,7 @@
       <span class="badge badge-season">🗓️ Summer–Autumn</span>
     </div>
     <h3 class="card-title">Traditional Estonian Mushroom Hunting and Berry Picking Tour</h3>
-    <div class="card-location">📍 Emaj&#245;e-Suursoo &amp; J&#228;rvselja &#183; Tartu &amp; Southern Estonia</div>
+    <div class="card-location">📍 Emaj&#245;e-Suursoo &amp; J&#228;rvselja &#183; Tartu County &amp; Southern Estonia</div>
     <div class="specs-grid"><div class="spec-item"><span class="spec-label">Duration</span><span class="spec-val" title="Half-day">Half-day</span></div><div class="spec-item"><span class="spec-label">Style</span><span class="spec-val" title="Guided tour">Guided tour</span></div><div class="spec-item"><span class="spec-label">Min. Group</span><span class="spec-val" title="1 person">1 person</span></div><div class="spec-item"><span class="spec-label">Languages</span><span class="spec-val" title="EN, ET">EN, ET</span></div><div class="spec-item"><span class="spec-label">Level</span><span class="spec-val" title="Easy">Easy</span></div><div class="spec-item"><span class="spec-label">Meeting / Access</span><span class="spec-val" title="Nature Tours Estonia (Emaj&#245;e-Suursoo)">Nature Tours Estonia (Emaj&#245;e-Suursoo)</span></div></div>
     <p class="card-desc">Explore forest wilderness, learn valuable skills and experience local traditions of mushroom hunting and wild berry picking with an experienced local guide.</p>
     <div class="includes-box"><strong>Includes:</strong> Tour guide, instruction, equipment (bucket and knife) &amp; open-fire forest meal cooked from collected mushrooms or berries</div>
@@ -7488,7 +7488,8 @@
     "provider": "Nature Tours Estonia",
     "title": "Emajõe-Suursoo Wilderness Canoe Tour",
     "region": "Tartu & Southern Estonia",
-    "location": "Emajõe-Suursoo & Järvselja",
+    "regionDisplay": "Tartu County & Southern Estonia",
+    "location": "Emajõe-Suursoo",
     "cost": "From €60/person",
     "costGroup": "Paid",
     "category": "Canoeing",
@@ -7509,6 +7510,7 @@
     "provider": "Nature Tours Estonia",
     "title": "Traditional Estonian Mushroom Hunting and Berry Picking Tour",
     "region": "Tartu & Southern Estonia",
+    "regionDisplay": "Tartu County & Southern Estonia",
     "location": "Emajõe-Suursoo & Järvselja",
     "cost": "From €60/person",
     "costGroup": "Paid",
@@ -9248,11 +9250,12 @@
           item.level ? `<div class="spec-item"><span class="spec-label">Level</span><span class="spec-val" title="${item.level}">${item.level}</span></div>` : '',
           item.meeting ? `<div class="spec-item"><span class="spec-label">Meeting / Access</span><span class="spec-val" title="${item.meeting}">${item.meeting}</span></div>` : ''
         ].filter(Boolean).join('');
+        const displayRegion = item.regionDisplay || item.region;
         const locationText = item.location
-          ? (item.region && !item.location.toLowerCase().includes(item.region.toLowerCase()) && item.region !== 'Various locations'
-              ? `${item.location} · ${item.region}`
+          ? (displayRegion && !item.location.toLowerCase().includes(displayRegion.toLowerCase()) && displayRegion !== 'Various locations'
+              ? `${item.location} · ${displayRegion}`
               : item.location)
-          : (item.region || '');
+          : (displayRegion || '');
         const includesLabel = isFree ? 'Facilities' : 'Includes';
         const priceDisplay = item.cost || (isFree ? 'Free public access' : 'See website');
         const card = document.createElement('article');
@@ -9445,7 +9448,7 @@
       const season = document.getElementById('seasonFilter') ? document.getElementById('seasonFilter').value : "";
 
       const filtered = activeTours.filter(item => {
-        const textBlob = [item.title, item.desc, item.provider, item.location, item.region, item.included, item.dress, item.category, item.style, item.minGroup, item.languages, item.level, item.meeting].filter(Boolean).join(' ').toLowerCase();
+        const textBlob = [item.title, item.desc, item.provider, item.location, item.region, item.regionDisplay, item.included, item.dress, item.category, item.style, item.minGroup, item.languages, item.level, item.meeting].filter(Boolean).join(' ').toLowerCase();
         const matchesSearch = !search || textBlob.includes(search);
         const matchesRegion = !region || item.region === region;
         const matchesCost = !cost || item.costGroup === cost;

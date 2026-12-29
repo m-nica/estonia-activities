@@ -349,11 +349,12 @@ function Render-CardHtml($item, [int]$index) {
   }
   $specsHtml = if ($specsParts.Count -gt 0) { "<div class=""specs-grid"">$($specsParts -join '')</div>" } else { '' }
   $seasonHtml = if ($item.season) { "<span class=""badge badge-season"">🗓️ $(HtmlEsc $item.season)</span>" } else { '' }
+  $displayRegion = if ($item.regionDisplay) { $item.regionDisplay } else { $item.region }
   $locationText = if ($item.location) {
-    if ($item.region -and ($item.location.ToLowerInvariant().IndexOf($item.region.ToLowerInvariant()) -lt 0) -and ($item.region -ne 'Various locations')) {
-      "$($item.location) · $($item.region)"
+    if ($displayRegion -and ($item.location.ToLowerInvariant().IndexOf($displayRegion.ToLowerInvariant()) -lt 0) -and ($displayRegion -ne 'Various locations')) {
+      "$($item.location) · $displayRegion"
     } else { $item.location }
-  } else { $item.region }
+  } else { $displayRegion }
   $locHtml = if ($locationText) { "<div class=""card-location"">📍 $(HtmlEsc $locationText)</div>" } else { '' }
   $includesLabel = if ($isFree) { 'Facilities' } else { 'Includes' }
   $incHtml = if ($item.included) { "<div class=""includes-box""><strong>${includesLabel}:</strong> $(HtmlEsc $item.included)</div>" } else { '' }
