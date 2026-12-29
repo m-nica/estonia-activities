@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
-  Pre-renders all 111 activity cards + rich JSON-LD into index.html,
-  generates 10 dedicated static SEO landing pages, and updates sitemap.xml.
+  Pre-renders all activity cards + rich JSON-LD into index.html,
+  generates 13 dedicated static SEO landing pages, and updates sitemap.xml.
   Run this script anytime baseTours in index.html is updated.
 #>
 $ErrorActionPreference = 'Stop'
@@ -227,6 +227,42 @@ $activityPhotos = @{
     credit = 'Photo from Nature Tours Estonia'
     alt = 'Wicker basket filled with freshly foraged wild mushrooms in an Estonian forest with Nature Tours Estonia'
   }
+  haapsaluCastle = @{
+    img = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Haapsalu_Castle.jpg/960px-Haapsalu_Castle.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Haapsalu_Castle.jpg'
+    credit = 'Haapsalu Episcopal Castle · Sander Säde · CC BY 3.0'
+    exactLocation = $true
+  }
+  haapsaluStation = @{
+    img = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Haapsalu_raudteejaam.jpg/960px-Haapsalu_raudteejaam.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Haapsalu_raudteejaam.jpg'
+    credit = 'Haapsalu Railway Station · Anvelt · CC BY-SA 3.0 EE'
+    exactLocation = $true
+  }
+  openAirMuseum = @{
+    img = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Eesti_Vaba%C3%B5humuuseum.jpg/960px-Eesti_Vaba%C3%B5humuuseum.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Eesti_Vaba%C3%B5humuuseum.jpg'
+    credit = 'Estonian Open Air Museum · Liilia Moroz · CC0'
+    exactLocation = $true
+  }
+  miningMuseum = @{
+    img = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kohtla_kaevandus_94_%2803%29.jpg/960px-Kohtla_kaevandus_94_%2803%29.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Kohtla_kaevandus_94_(03).jpg'
+    credit = 'Kohtla Mine, Ida-Virumaa · Jaan Künnap · CC BY-SA 4.0'
+    exactLocation = $true
+  }
+  estonianHorse = @{
+    img = 'https://upload.wikimedia.org/wikipedia/commons/1/17/Estonian_native_horse.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Estonian_native_horse.jpg'
+    credit = 'Estonian Native Horse · Rozpravka · CC BY-SA 3.0'
+    alt = 'Estonian native horse grazing in coastal pasture'
+  }
+  fishing = @{
+    img = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flyfishing.jpg/960px-Flyfishing.jpg'
+    page = 'https://commons.wikimedia.org/wiki/File:Flyfishing.jpg'
+    credit = 'Illustrative photo · Ziga · Public domain'
+    alt = 'Angler fishing along a clear northern river'
+  }
 }
 
 function Get-PhotoForActivity($item) {
@@ -250,6 +286,14 @@ function Get-PhotoForActivity($item) {
     if ($t.Contains('seal watching')) { return $activityPhotos.estfishSeal }
     if ($t.Contains('boat fishing')) { return $activityPhotos.estfishBoat }
   }
+  if ($t.Contains('haapsalu episcopal castle')) { return $activityPhotos.haapsaluCastle }
+  if ($t.Contains('railway museum') -or $t.Contains('little peter')) { return $activityPhotos.haapsaluStation }
+  if ($t.Contains('open air museum')) { return $activityPhotos.openAirMuseum }
+  if ($t.Contains('underground mine') -or $t.Contains('mining landscape')) { return $activityPhotos.miningMuseum }
+  if ($t.Contains('horseback') -or $t.Contains('horse carriage')) { return $activityPhotos.estonianHorse }
+  if ($t.Contains('karakatitsa') -or $t.Contains('ice fishing')) { return $activityPhotos.snow }
+  if ($t.Contains('fishing') -or $t.Contains('angling') -or $t.Contains('crayfish')) { return $activityPhotos.fishing }
+  if ($t.Contains('wildlife watching tour')) { return $activityPhotos.oanduForest }
   if ($t.Contains('kuressaare castle')) { return $activityPhotos.kuressaareCastle }
   if ($t.Contains('aavik')) { return $activityPhotos.aavikHouse }
   if ($t.Contains('mihkli')) { return $activityPhotos.mihkliFarm }
@@ -279,7 +323,7 @@ function Render-CardHtml($item, [int]$index) {
   $photo = Get-PhotoForActivity $item
   $isFree = $item.costGroup -eq 'Free'
   $isPaid = $item.costGroup -eq 'Paid'
-  $typeLabel = if ($isFree) { 'Free / public access' } elseif ($isPaid) { 'Paid' } else { 'Check provider' }
+  $typeLabel = if ($isFree) { 'Free / public access' } elseif ($isPaid) { 'Paid' } else { 'See website' }
   $typeClass = if ($isFree) { 'badge-free' } elseif ($isPaid) { 'badge-paid' } else { 'badge-category' }
 
   $alt = if ($photo.alt) { $photo.alt } elseif ($photo.exactLocation) { ($photo.credit -split ' · ')[0] } else { "Illustrative photo for $($item.title)" }
@@ -314,7 +358,7 @@ function Render-CardHtml($item, [int]$index) {
   $includesLabel = if ($isFree) { 'Facilities' } else { 'Includes' }
   $incHtml = if ($item.included) { "<div class=""includes-box""><strong>${includesLabel}:</strong> $(HtmlEsc $item.included)</div>" } else { '' }
   $dressHtml = if ($item.dress) { "<div class=""dress-box""><strong>🧥 What to wear:</strong> $(HtmlEsc $item.dress)</div>" } else { '' }
-  $priceDisplay = if ($item.cost) { $item.cost } elseif ($isFree) { 'Free public access' } else { 'Check provider' }
+  $priceDisplay = if ($item.cost) { $item.cost } elseif ($isFree) { 'Free public access' } else { 'See website' }
   $priceHtml = "<div class=""price-box""><span class=""price-sub"">Price</span><span class=""price-tag"">$(HtmlEsc $priceDisplay)</span></div>"
   $linkLabel = if ($item.linkLabel) { $item.linkLabel } else { 'Provider details & booking ↗' }
 
@@ -1117,7 +1161,7 @@ $($cardsSb.ToString())
       <a href="/">Home (All $($tours.Count))</a>
       $footerGuidesHtml
     </nav>
-    <p>&copy; 2026 Estonia Activities Directory · <a href="https://www.facebook.com/61596738897897" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p>&copy; 2026–2027 Estonia Activities Directory · <a href="https://www.facebook.com/61596738897897" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </footer>
 
   <script>
