@@ -1,0 +1,8 @@
+# Private local operations, outreach CRM, and marketing notes (NEVER commit to public repo)
+.local-ops/
+*.local.md
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
