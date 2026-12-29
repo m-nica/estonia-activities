@@ -215,10 +215,26 @@ $activityPhotos = @{
     credit = 'Photo from 360 KRAADI'
     alt = 'Cold-season bogshoe and snowshoe hikers traversing a bog with 360 KRAADI'
   }
+  natureToursCanoe = @{
+    img = '/images/naturetours/canoe.jpg'
+    page = 'https://naturetoursestonia.com/canoe-tours-in-emajoe-suursoo/'
+    credit = 'Photo from Nature Tours Estonia'
+    alt = 'Aerial view of canoes paddling winding delta channels in Emajõe-Suursoo with Nature Tours Estonia'
+  }
+  natureToursForaging = @{
+    img = '/images/naturetours/foraging.jpg'
+    page = 'https://naturetoursestonia.com/foraging-tours/'
+    credit = 'Photo from Nature Tours Estonia'
+    alt = 'Wicker basket filled with freshly foraged wild mushrooms in an Estonian forest with Nature Tours Estonia'
+  }
 }
 
 function Get-PhotoForActivity($item) {
   $t = $item.title.ToLowerInvariant()
+  if ($item.provider -eq 'Nature Tours Estonia') {
+    if ($t.Contains('mushroom') -or $t.Contains('berry')) { return $activityPhotos.natureToursForaging }
+    return $activityPhotos.natureToursCanoe
+  }
   if ($item.provider -eq '360 KRAADI') {
     if ($t.Contains('keila')) { return $activityPhotos.kraadiKeilaCanoe }
     if ($t.Contains('sea kayak')) { return $activityPhotos.kraadiSeaKayak }
@@ -470,8 +486,8 @@ $guides = @(
     slug = 'bog-hikes'
     shortTitle = 'Bog Walks & Bogshoeing'
     emoji = '🥾'
-    title = '30 Best Bog Walks & Bogshoeing Tours in Estonia (Free + Map)'
-    description = 'Compare 30 Estonia bog walks & guided bogshoeing tours—free RMK boardwalks (Viru, Kakerdaja, Mukri) plus off-trail local guides, prices & what to wear.'
+    title = '29 Best Bog Walks & Bogshoeing Tours in Estonia (Free + Map)'
+    description = 'Compare 29 Estonia bog walks & guided bogshoeing tours—free RMK boardwalks (Viru, Kakerdaja, Mukri) plus off-trail local guides, prices & what to wear.'
     h1 = 'Bog Walks & Guided Bogshoeing in Estonia'
     subtitle = 'Walk free wooden boardwalks across ancient raised bogs or strap on bogshoes with a local guide to explore remote bog pools year-round.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG/1280px-Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG'
@@ -488,8 +504,8 @@ $guides = @(
     slug = 'wildlife'
     shortTitle = 'Wildlife & Bear Hides'
     emoji = '🐻'
-    title = '33 Wildlife Watching & Brown Bear Hide Tours in Estonia'
-    description = 'Compare 33 verified wildlife tours in Estonia: Alutaguse brown bear hides, wolf & lynx snow tracking, flying squirrels, seal safaris & guided birdwatching.'
+    title = '32 Wildlife Watching & Brown Bear Hide Tours in Estonia'
+    description = 'Compare 32 verified wildlife tours in Estonia: Alutaguse brown bear hides, wolf & lynx snow tracking, flying squirrels, seal safaris & guided birdwatching.'
     h1 = 'Wildlife Watching & Bear Hides in Estonia'
     subtitle = 'Track wolves and lynx in snow, spend a night in an Alutaguse brown bear hide, spot Baltic seals, or join expert birding guides across Estonia.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Eurasian_brown_bear_%28Ursus_arctos_arctos%29_female_1.jpg/960px-Eurasian_brown_bear_%28Ursus_arctos_arctos%29_female_1.jpg'
@@ -596,8 +612,8 @@ $guides = @(
     slug = 'saaremaa'
     shortTitle = 'Saaremaa & Islands'
     emoji = '🏝️'
-    title = '20 Things to Do in Saaremaa & Estonian Islands (Tours & Map)'
-    description = 'Explore 20 verified Saaremaa, Muhu & Hiiumaa activities: Kuressaare Castle, Angla craft workshops, sea kayaking, wildlife & island trails with direct links.'
+    title = '19 Things to Do in Saaremaa & Estonian Islands (Tours & Map)'
+    description = 'Explore 19 verified Saaremaa, Muhu & Hiiumaa activities: Kuressaare Castle, Angla craft workshops, sea kayaking, wildlife & island trails with direct links.'
     h1 = 'Saaremaa & Estonian Islands Activities'
     subtitle = 'Slow down to island tempo—join traditional craft workshops at Angla Windmill Park, explore Kuressaare Castle, and spot coastal wildlife.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Kuressaare-linnus%2C_2010.jpg/960px-Kuressaare-linnus%2C_2010.jpg'
