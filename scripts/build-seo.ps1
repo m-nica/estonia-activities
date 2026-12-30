@@ -313,9 +313,9 @@ function Get-PhotoForActivity($item) {
   if ($t.Contains('husky') -or $t.Contains('dog') -or $t.Contains('sledding') -or $t.Contains("children’s activity")) { return $activityPhotos.husky }
   if ($t.Contains('sup')) { return $activityPhotos.sup }
   if ($t.Contains('canoe') -or $t.Contains('boat trip') -or $t.Contains('boat tour') -or $t.Contains('boat cruise') -or $t.Contains('river cruise') -or $t.Contains('sail') -or $t.Contains('yacht') -or $t.Contains('surf') -or $t.Contains('barge') -or $t.Contains('raft') -or $t.Contains('kayak') -or $t.Contains('quarry')) { return $activityPhotos.canoe }
-  if ($t.Contains('tallinn history')) { return $activityPhotos.tallinn }
-  if ($t.Contains('ski') -or $t.Contains('snowshoe') -or $t.Contains('kickspark') -or $t.Contains('kicksled') -or $t.Contains('kick-sled') -or $t.Contains('ice skating')) { return $activityPhotos.snow }
-  if ($t.Contains('bike') -or $t.Contains('cycling')) { return $activityPhotos.bike }
+  if ($t.Contains('tallinn history') -or $t.Contains('old smithy')) { return $activityPhotos.tallinn }
+  if ($t.Contains('ski') -or $t.Contains('snowshoe') -or $t.Contains('snowmobile') -or $t.Contains('kickspark') -or $t.Contains('kicksled') -or $t.Contains('kick-sled') -or $t.Contains('ice skating')) { return $activityPhotos.snow }
+  if ($t.Contains('bike') -or $t.Contains('cycling') -or $t.Contains('uaz')) { return $activityPhotos.bike }
   return $activityPhotos.bog
 }
 
@@ -513,8 +513,8 @@ $guides = @(
     slug = 'winter'
     shortTitle = 'Winter Activities'
     emoji = '❄️'
-    title = '39 Winter Activities in Estonia: Snowshoeing, Huskies & Ice'
-    description = 'Compare 39 verified winter tours in Estonia: wolf-track snowshoeing, Siberian husky rides, kicksledding, guided ice fishing & smoke saunas—prices included.'
+    title = '45 Winter Activities in Estonia: Snowshoeing, Huskies & Ice'
+    description = 'Compare 45 verified winter tours in Estonia: wolf-track snowshoeing, Siberian husky rides, kicksledding, guided ice fishing & smoke saunas—prices included.'
     h1 = 'Winter Activities & Snow Adventures in Estonia'
     subtitle = 'From wolf-track snowshoe hikes and Siberian husky trails to kicksledding, guided ice fishing, and heated winter eagle hides across Estonia.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Haanja_suusamaratoni_rada_Hot%C3%B5m%C3%A4el.jpg/1280px-Haanja_suusamaratoni_rada_Hot%C3%B5m%C3%A4el.jpg'
@@ -531,8 +531,8 @@ $guides = @(
     slug = 'bog-hikes'
     shortTitle = 'Bog Walks & Bogshoeing'
     emoji = '🥾'
-    title = '29 Best Bog Walks & Bogshoeing Tours in Estonia (Free + Map)'
-    description = 'Compare 29 Estonia bog walks & guided bogshoeing tours—free RMK boardwalks (Viru, Kakerdaja, Mukri) plus off-trail local guides, prices & what to wear.'
+    title = '34 Best Bog Walks & Bogshoeing Tours in Estonia (Free + Map)'
+    description = 'Compare 34 Estonia bog walks & guided bogshoeing tours—free RMK boardwalks (Viru, Kakerdaja, Mukri) plus off-trail local guides, prices & what to wear.'
     h1 = 'Bog Walks & Guided Bogshoeing in Estonia'
     subtitle = 'Walk free wooden boardwalks across ancient raised bogs or strap on bogshoes with a local guide to explore remote bog pools year-round.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG/1280px-Viru_Bog%2C_Parque_Nacional_Lahemaa%2C_Estonia%2C_2012-08-12%2C_DD_07.JPG'
@@ -549,8 +549,8 @@ $guides = @(
     slug = 'wildlife'
     shortTitle = 'Wildlife & Bear Hides'
     emoji = '🐻'
-    title = '32 Wildlife Watching & Brown Bear Hide Tours in Estonia'
-    description = 'Compare 32 verified wildlife tours in Estonia: Alutaguse brown bear hides, wolf & lynx snow tracking, flying squirrels, seal safaris & guided birdwatching.'
+    title = '33 Wildlife Watching & Brown Bear Hide Tours in Estonia'
+    description = 'Compare 33 verified wildlife tours in Estonia: Alutaguse brown bear hides, wolf & lynx snow tracking, flying squirrels, seal safaris & guided birdwatching.'
     h1 = 'Wildlife Watching & Bear Hides in Estonia'
     subtitle = 'Track wolves and lynx in snow, spend a night in an Alutaguse brown bear hide, spot Baltic seals, or join expert birding guides across Estonia.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Eurasian_brown_bear_%28Ursus_arctos_arctos%29_female_1.jpg/960px-Eurasian_brown_bear_%28Ursus_arctos_arctos%29_female_1.jpg'
@@ -567,8 +567,8 @@ $guides = @(
     slug = 'paddling'
     shortTitle = 'Canoeing & Paddling'
     emoji = '🛶'
-    title = '37 Canoeing, Kayaking & SUP Tours in Estonia (Prices & Map)'
-    description = 'Compare 37 verified canoeing, sea kayaking, bog SUP & boat trips in Estonia—Soomaa Fifth Season floods, Võhandu River & Baltic islands with prices & links.'
+    title = '43 Canoeing, Kayaking & SUP Tours in Estonia (Prices & Map)'
+    description = 'Compare 43 verified canoeing, sea kayaking, bog SUP & boat trips in Estonia—Soomaa Fifth Season floods, Võhandu River & Baltic islands with prices & links.'
     h1 = 'Canoeing, Kayaking & SUP Adventures in Estonia'
     subtitle = "Paddle through Soomaa’s flooded Fifth Season forests, glide across mirror-still bog lakes at sunrise on a SUP, or sea kayak to quiet Baltic islands."
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg/960px-Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg'
@@ -603,8 +603,8 @@ $guides = @(
     slug = 'tallinn'
     shortTitle = 'Tallinn & Harju'
     emoji = '🏙️'
-    title = '23 Outdoor Day Trips & Activities Near Tallinn (With Pickup)'
-    description = 'Compare 23 outdoor tours & day trips from Tallinn & Harju: guided bog hikes, husky manor visits, coastal birding, sailing & city bike tours—direct booking.'
+    title = '31 Outdoor Day Trips & Activities Near Tallinn (With Pickup)'
+    description = 'Compare 31 outdoor tours & day trips from Tallinn & Harju: guided bog hikes, husky manor visits, coastal birding, sailing & city bike tours—direct booking.'
     h1 = 'Outdoor Activities & Day Trips Near Tallinn'
     subtitle = 'Escape the city in under an hour—explore guided day tours with Tallinn pickup, coastal birding, husky farms, adventure parks, and Harju bogs.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2839%29.jpg/960px-Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2839%29.jpg'
@@ -621,8 +621,8 @@ $guides = @(
     slug = 'lahemaa'
     shortTitle = 'Lahemaa & North'
     emoji = '🌲'
-    title = '35 Lahemaa National Park & Northern Estonia Tours & Trails'
-    description = 'Compare 35 Lahemaa, Kõrvemaa & Northern Estonia adventures: free Viru Bog & Oandu trails, Alutaguse bear hides, seal safaris & sea kayaking—prices & map.'
+    title = '46 Lahemaa National Park & Northern Estonia Tours & Trails'
+    description = 'Compare 46 Lahemaa, Kõrvemaa & Northern Estonia adventures: free Viru Bog & Oandu trails, Alutaguse bear hides, seal safaris & sea kayaking—prices & map.'
     h1 = 'Lahemaa & Northern Estonia Outdoor Activities'
     subtitle = "Discover Estonia’s flagship national park, Kõrvemaa pine forests, and Alutaguse wilderness—from free RMK bog boardwalks to bear hides and sea kayaking."
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Forests_around_Soodla_River.jpg/960px-Forests_around_Soodla_River.jpg'
@@ -657,8 +657,8 @@ $guides = @(
     slug = 'saaremaa'
     shortTitle = 'Saaremaa & Islands'
     emoji = '🏝️'
-    title = '19 Things to Do in Saaremaa & Estonian Islands (Tours & Map)'
-    description = 'Explore 19 verified Saaremaa, Muhu & Hiiumaa activities: Kuressaare Castle, Angla craft workshops, sea kayaking, wildlife & island trails with direct links.'
+    title = '24 Things to Do in Saaremaa & Estonian Islands (Tours & Map)'
+    description = 'Explore 24 verified Saaremaa, Muhu & Hiiumaa activities: Kuressaare Castle, Angla craft workshops, sea kayaking, wildlife & island trails with direct links.'
     h1 = 'Saaremaa & Estonian Islands Activities'
     subtitle = 'Slow down to island tempo—join traditional craft workshops at Angla Windmill Park, explore Kuressaare Castle, and spot coastal wildlife.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Kuressaare-linnus%2C_2010.jpg/960px-Kuressaare-linnus%2C_2010.jpg'
@@ -675,8 +675,8 @@ $guides = @(
     slug = 'southern-estonia'
     shortTitle = 'Tartu & South Estonia'
     emoji = '🔥'
-    title = '20 Tartu & Southern Estonia Tours: Smoke Saunas & Nature'
-    description = 'Compare 20 Tartu, Võrumaa & Southern Estonia activities: UNESCO Mooska smoke sauna, Rõuge valley hikes, Võhandu canoeing & ice fishing—direct local guides.'
+    title = '22 Tartu & Southern Estonia Tours: Smoke Saunas & Nature'
+    description = 'Compare 22 Tartu, Võrumaa & Southern Estonia activities: UNESCO Mooska smoke sauna, Rõuge valley hikes, Võhandu canoeing & ice fishing—direct local guides.'
     h1 = 'Tartu, Võrumaa & Southern Estonia Activities'
     subtitle = "Rolling hills, deep sandstone valleys, river paddling, and Võrumaa’s UNESCO-listed smoke sauna tradition."
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hinni_kanjon.jpg/960px-Hinni_kanjon.jpg'
@@ -693,8 +693,8 @@ $guides = @(
     slug = 'eastern-estonia'
     shortTitle = 'Lake Peipus & East'
     emoji = '🧭'
-    title = '9 Lake Peipus, Onion Route & Ida-Virumaa Tours in Estonia'
-    description = 'Book 9 unique Eastern Estonia adventures: Lake Peipus winter karakatitsa safaris, Aidu Quarry boat & 4x4 tours, Onion Route & underground mining museum.'
+    title = '11 Lake Peipus, Onion Route & Ida-Virumaa Tours in Estonia'
+    description = 'Book 11 unique Eastern Estonia adventures: Lake Peipus winter karakatitsa safaris, Aidu Quarry boat & 4x4 tours, Onion Route & underground mining museum.'
     h1 = 'Lake Peipus, Onion Route & Ida-Virumaa Activities'
     subtitle = 'Ride homemade karakatitsa ice-vehicles on frozen Lake Peipus, cruise turquoise Aidu Quarry canals, or descend into real underground mines in Kohtla-Nõmme.'
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg/960px-Kanu-Hafen_Karuskose_an_der_Raudna_im_Soomaa-Nationalpark_in_Estland_-_panoramio.jpg'
@@ -711,8 +711,8 @@ $guides = @(
     slug = 'haapsalu'
     shortTitle = 'Haapsalu & Matsalu'
     emoji = '🌊'
-    title = '12 Things to Do in Haapsalu & Matsalu National Park, Estonia'
-    description = 'Explore 12 Haapsalu, Läänemaa & Matsalu National Park activities: Haapsalu Episcopal Castle, Railway Museum, Matsalu birdwatching boat tours & local wildlife.'
+    title = '13 Things to Do in Haapsalu & Matsalu National Park, Estonia'
+    description = 'Explore 13 Haapsalu, Läänemaa & Matsalu National Park activities: Haapsalu Episcopal Castle, Railway Museum, Matsalu birdwatching boat tours & local wildlife.'
     h1 = 'Things to Do in Haapsalu & Matsalu National Park'
     subtitle = "Combine Haapsalu’s medieval Episcopal Castle, wooden seaside promenade, and Railway Museum with world-class birdwatching and boat trips in Matsalu National Park."
     heroImg = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Haapsalu_promenaad.jpg/1280px-Haapsalu_promenaad.jpg'

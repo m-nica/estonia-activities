@@ -1,11 +1,11 @@
 # Estonia Activities — Project Guide & Agent Rules
 
-This repository powers **https://estoniaactivities.com/**, a static, ad-free directory of **157** verified outdoor activities, guided tours, workshops, and free RMK trails across Estonia (hosted on GitHub Pages behind Cloudflare).
+This repository powers **https://estoniaactivities.com/**, a static, ad-free directory of **183** verified outdoor activities, guided tours, workshops, and free RMK trails across Estonia (hosted on GitHub Pages behind Cloudflare).
 
 ## Architecture & Source of Truth
 - **`index.html`** is the single source of truth for:
-  - `baseTours` (all 157 activity records)
-  - `mappedLocations` (68 interactive Leaflet map pins — keep `100%` of titles mapped with `0` orphans)
+  - `baseTours` (all 183 activity records)
+  - `mappedLocations` (83 interactive Leaflet map pins — keep `100%` of titles mapped with `0` orphans)
   - `activityPhotos` & `photoForActivity(item)`
 - **`scripts/build-seo.ps1`** parses `baseTours` from `index.html`, pre-renders all static `<article class="card">` elements + JSON-LD `@graph` into `index.html`, generates all **13 dedicated static SEO landing pages** (`/winter/`, `/bog-hikes/`, `/wildlife/`, `/paddling/`, `/free-trails/`, `/tallinn/`, `/lahemaa/`, `/soomaa/`, `/saaremaa/`, `/southern-estonia/`, `/eastern-estonia/`, `/haapsalu/`, `/fishing/`), and updates `sitemap.xml` (**14 URLs total**).
 - **Mandatory build rule:** Anytime `baseTours`, photos, or landing page metadata are edited, ALWAYS run:
@@ -15,7 +15,7 @@ This repository powers **https://estoniaactivities.com/**, a static, ad-free dir
   and verify that:
   1. `activityPhotos` / `photoForActivity` in `index.html` stays 100% mirrored with `$activityPhotos` / `Get-PhotoForActivity` in `scripts/build-seo.ps1`.
   2. Every `#curatedGuides` badge count in `index.html` matches the generated card count of its landing page.
-  3. All 157 titles remain mapped in `mappedLocations` (`0` unmapped, `0` orphan pin titles).
+  3. All 183 titles remain mapped in `mappedLocations` (`0` unmapped, `0` orphan pin titles).
   4. All `<title>` tags stay ≤ 60 characters and `<meta description>` tags stay ≤ 160 characters.
   5. Note PowerShell quoting: never put curly apostrophes (`’`) inside single-quoted `'...'` strings in `build-seo.ps1` (use `"..."`), and never use JS template literals (`${...}`) inside PowerShell double-quoted here-strings (`@"..."@`).
 
